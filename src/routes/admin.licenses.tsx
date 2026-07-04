@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Licenses',
-  description: 'Generate, revoke, and audit product licenses.',
-  primaryAction: 'Generate license',
+  title: "Licenses",
+  description: "Generate, revoke, and audit product licenses.",
+  primaryAction: "Generate license",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/licenses')({
+export const Route = createFileRoute("/admin/licenses")({
   component: Component,
 });

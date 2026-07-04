@@ -9,7 +9,10 @@ export const Route = createFileRoute("/releases")({
   head: () => ({
     meta: [
       { title: "Release Notes — Lumakara Store" },
-      { name: "description", content: "Every update, improvement, and fix shipped to Lumakara Store." },
+      {
+        name: "description",
+        content: "Every update, improvement, and fix shipped to Lumakara Store.",
+      },
       { property: "og:title", content: "Lumakara Release Notes" },
       { property: "og:description", content: "Product changelog and shipped features." },
     ],
@@ -19,8 +22,16 @@ export const Route = createFileRoute("/releases")({
 });
 
 const kindMeta = {
-  new: { Icon: Sparkles, label: "New", cls: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20" },
-  improved: { Icon: Wrench, label: "Improved", cls: "bg-primary/10 text-primary border-primary/20" },
+  new: {
+    Icon: Sparkles,
+    label: "New",
+    cls: "bg-emerald-500/10 text-emerald-600 border-emerald-500/20",
+  },
+  improved: {
+    Icon: Wrench,
+    label: "Improved",
+    cls: "bg-primary/10 text-primary border-primary/20",
+  },
   fixed: { Icon: Bug, label: "Fixed", cls: "bg-amber-500/10 text-amber-600 border-amber-500/20" },
 } as const;
 
@@ -42,7 +53,12 @@ function ReleasesPage() {
               </div>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {r.highlights.map((h) => (
-                  <li key={h} className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">{h}</li>
+                  <li
+                    key={h}
+                    className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground"
+                  >
+                    {h}
+                  </li>
                 ))}
               </ul>
               <ul className="mt-6 space-y-2.5">
@@ -50,7 +66,12 @@ function ReleasesPage() {
                   const m = kindMeta[c.kind];
                   return (
                     <li key={j} className="flex items-start gap-3 text-sm">
-                      <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest", m.cls)}>
+                      <span
+                        className={cn(
+                          "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest",
+                          m.cls,
+                        )}
+                      >
                         <m.Icon className="h-3 w-3" /> {m.label}
                       </span>
                       <span>{c.text}</span>

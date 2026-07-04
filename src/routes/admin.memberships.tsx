@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Memberships',
-  description: 'Membership tiers, benefits, and upgrade paths.',
-  primaryAction: 'New tier',
+  title: "Memberships",
+  description: "Membership tiers, benefits, and upgrade paths.",
+  primaryAction: "New tier",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/memberships')({
+export const Route = createFileRoute("/admin/memberships")({
   component: Component,
 });

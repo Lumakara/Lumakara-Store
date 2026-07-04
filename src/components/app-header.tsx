@@ -1,15 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  Search,
-  SlidersHorizontal,
-  User,
-  Moon,
-  Sun,
-  ShoppingBag,
-  Bell,
-  Heart,
-} from "lucide-react";
+import { Search, SlidersHorizontal, User, Moon, Sun, ShoppingBag, Bell, Heart } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
@@ -163,7 +154,10 @@ export function AppHeader() {
                       "absolute -right-0.5 -top-0.5 grid min-h-[18px] min-w-[18px] place-items-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground shadow-sm transition-transform",
                       bump && "scale-125",
                     )}
-                    style={{ transitionTimingFunction: "var(--ease-spring)", transitionDuration: "300ms" }}
+                    style={{
+                      transitionTimingFunction: "var(--ease-spring)",
+                      transitionDuration: "300ms",
+                    }}
                   >
                     {cart > 99 ? "99+" : cart}
                   </span>

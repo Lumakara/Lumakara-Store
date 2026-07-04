@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Backups',
-  description: 'Scheduled backups, retention, and restore operations.',
-  primaryAction: 'Backup now',
+  title: "Backups",
+  description: "Scheduled backups, retention, and restore operations.",
+  primaryAction: "Backup now",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/backups')({
+export const Route = createFileRoute("/admin/backups")({
   component: Component,
 });

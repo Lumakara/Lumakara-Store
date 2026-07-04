@@ -106,7 +106,9 @@ function CheckoutPage() {
         <AppHeader />
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 text-center">
           <h1 className="text-xl font-semibold">Nothing selected</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Add products to your cart to begin checkout.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Add products to your cart to begin checkout.
+          </p>
           <Button asChild className="mt-6">
             <Link to="/cart">Back to cart</Link>
           </Button>
@@ -138,14 +140,19 @@ function CheckoutPage() {
                     </p>
                     <ul className="space-y-2">
                       {items.map((it) => (
-                        <li key={it.key} className="flex items-center justify-between gap-3 text-sm">
+                        <li
+                          key={it.key}
+                          className="flex items-center justify-between gap-3 text-sm"
+                        >
                           <div className="min-w-0 flex-1">
                             <p className="line-clamp-1 font-medium">{it.title}</p>
                             <p className="text-xs text-muted-foreground">
                               <span className="capitalize">{it.variant}</span> · Qty {it.qty}
                             </p>
                           </div>
-                          <span className="tabular-nums font-medium">{formatRupiah(it.price * it.qty)}</span>
+                          <span className="tabular-nums font-medium">
+                            {formatRupiah(it.price * it.qty)}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -160,7 +167,12 @@ function CheckoutPage() {
               <div className="grid gap-3 p-4 sm:grid-cols-2">
                 <Field icon={User} label="Name" defaultValue={auth.user?.fullName ?? "Guest"} />
                 <Field icon={Mail} label="Email" defaultValue={auth.user?.email ?? ""} />
-                <Field icon={Phone} label="Phone (optional)" defaultValue="" placeholder="+62 ..." />
+                <Field
+                  icon={Phone}
+                  label="Phone (optional)"
+                  defaultValue=""
+                  placeholder="+62 ..."
+                />
                 <Field icon={Globe} label="Language" defaultValue="English" />
               </div>
             </Card>
@@ -194,7 +206,9 @@ function CheckoutPage() {
                     >
                       <CreditCard className="h-4 w-4" />
                       <span>{m}</span>
-                      <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-[10px]">Soon</span>
+                      <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-[10px]">
+                        Soon
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -210,7 +224,8 @@ function CheckoutPage() {
                 <div className="flex-1">
                   <p className="text-sm font-semibold">Instant digital delivery</p>
                   <p className="text-xs text-muted-foreground">
-                    License keys and download links are sent to your email within seconds of payment. Services begin within 24 hours.
+                    License keys and download links are sent to your email within seconds of
+                    payment. Services begin within 24 hours.
                   </p>
                 </div>
               </div>
@@ -219,7 +234,11 @@ function CheckoutPage() {
             {/* Terms */}
             <Card className="p-4 space-y-3">
               <label className="flex items-start gap-3 text-sm">
-                <Checkbox checked={agreeTerms} onCheckedChange={(v) => setAgreeTerms(!!v)} className="mt-0.5" />
+                <Checkbox
+                  checked={agreeTerms}
+                  onCheckedChange={(v) => setAgreeTerms(!!v)}
+                  className="mt-0.5"
+                />
                 <span className="text-muted-foreground">
                   I agree to Lumakara's{" "}
                   <Link to="/" className="font-medium text-foreground underline underline-offset-2">
@@ -229,7 +248,11 @@ function CheckoutPage() {
                 </span>
               </label>
               <label className="flex items-start gap-3 text-sm">
-                <Checkbox checked={agreePrivacy} onCheckedChange={(v) => setAgreePrivacy(!!v)} className="mt-0.5" />
+                <Checkbox
+                  checked={agreePrivacy}
+                  onCheckedChange={(v) => setAgreePrivacy(!!v)}
+                  className="mt-0.5"
+                />
                 <span className="text-muted-foreground">
                   I have read and accept the{" "}
                   <Link to="/" className="font-medium text-foreground underline underline-offset-2">
@@ -250,22 +273,40 @@ function CheckoutPage() {
               <div className="space-y-2.5 px-5 py-4 text-sm">
                 <Row label="Subtotal" value={formatRupiah(totals.subtotal)} />
                 {totals.productDiscount > 0 && (
-                  <Row label="Product discount" value={`−${formatRupiah(totals.productDiscount)}`} muted />
+                  <Row
+                    label="Product discount"
+                    value={`−${formatRupiah(totals.productDiscount)}`}
+                    muted
+                  />
                 )}
                 {totals.voucherDiscount > 0 && (
-                  <Row label={`Voucher (${cart.voucher?.code})`} value={`−${formatRupiah(totals.voucherDiscount)}`} accent />
+                  <Row
+                    label={`Voucher (${cart.voucher?.code})`}
+                    value={`−${formatRupiah(totals.voucherDiscount)}`}
+                    accent
+                  />
                 )}
                 {totals.pointsDiscount > 0 && (
-                  <Row label="Reward points" value={`−${formatRupiah(totals.pointsDiscount)}`} accent />
+                  <Row
+                    label="Reward points"
+                    value={`−${formatRupiah(totals.pointsDiscount)}`}
+                    accent
+                  />
                 )}
                 <Row label="Service fee" value={formatRupiah(totals.serviceFee)} muted />
                 <Row label="Tax (VAT)" value={formatRupiah(totals.tax)} muted />
                 <Separator />
                 <div className="flex items-baseline justify-between">
                   <span className="font-medium">Total payable</span>
-                  <span className="text-xl font-bold tabular-nums">{formatRupiah(totals.total)}</span>
+                  <span className="text-xl font-bold tabular-nums">
+                    {formatRupiah(totals.total)}
+                  </span>
                 </div>
-                <Button onClick={onPlaceOrder} disabled={!canPlace} className="mt-2 h-11 w-full text-base">
+                <Button
+                  onClick={onPlaceOrder}
+                  disabled={!canPlace}
+                  className="mt-2 h-11 w-full text-base"
+                >
                   {placing ? (
                     <>
                       <Clock className="h-4 w-4 animate-spin" /> Placing order...
@@ -341,7 +382,17 @@ function Field({
   );
 }
 
-function Row({ label, value, muted, accent }: { label: string; value: string; muted?: boolean; accent?: boolean }) {
+function Row({
+  label,
+  value,
+  muted,
+  accent,
+}: {
+  label: string;
+  value: string;
+  muted?: boolean;
+  accent?: boolean;
+}) {
   return (
     <div className="flex items-center justify-between">
       <span className="text-muted-foreground">{label}</span>

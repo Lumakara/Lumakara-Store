@@ -39,7 +39,9 @@ function TicketsPage() {
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Support Tickets</h1>
-          <p className="text-sm text-muted-foreground">Your conversations with the Lumakara team.</p>
+          <p className="text-sm text-muted-foreground">
+            Your conversations with the Lumakara team.
+          </p>
         </div>
         <Button>
           <Plus className="h-4 w-4" /> New ticket
@@ -48,11 +50,20 @@ function TicketsPage() {
 
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search tickets" className="h-10 pl-9" />
+        <Input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search tickets"
+          className="h-10 pl-9"
+        />
       </div>
 
       {list.length === 0 ? (
-        <EmptyState icon={MessageSquare} title="No tickets" description="Requests you open will show up here." />
+        <EmptyState
+          icon={MessageSquare}
+          title="No tickets"
+          description="Requests you open will show up here."
+        />
       ) : (
         <ul className="space-y-3">
           {list.map((t) => (
@@ -72,7 +83,12 @@ function TicketsPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <span className={cn("inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold", STATUS_TONE[t.status])}>
+                      <span
+                        className={cn(
+                          "inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                          STATUS_TONE[t.status],
+                        )}
+                      >
                         {STATUS_LABEL[t.status]}
                       </span>
                       <p className="mt-2 text-[11px] text-muted-foreground">

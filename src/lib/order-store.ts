@@ -55,7 +55,9 @@ export function createOrder(o: Order) {
   if (typeof window !== "undefined") {
     try {
       localStorage.setItem("lumakara.order.current", JSON.stringify(o));
-    } catch {}
+    } catch {
+      /* empty */
+    }
   }
   emit();
 }
@@ -66,7 +68,9 @@ export function updateOrderStatus(status: OrderStatus) {
   if (typeof window !== "undefined") {
     try {
       localStorage.setItem("lumakara.order.current", JSON.stringify(currentOrder));
-    } catch {}
+    } catch {
+      /* empty */
+    }
   }
   emit();
 }
@@ -79,7 +83,9 @@ export function loadOrderFromStorage() {
       currentOrder = JSON.parse(raw);
       emit();
     }
-  } catch {}
+  } catch {
+    /* empty */
+  }
   return currentOrder;
 }
 
@@ -87,5 +93,9 @@ export function generateOrderId() {
   const d = new Date();
   const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
   const rnd = Math.random().toString(36).slice(2, 8).toUpperCase();
-  return { id: `LK-${stamp}-${rnd}`, invoiceNo: `INV/${stamp}/${rnd}`, transactionId: `TRX${Date.now()}${Math.floor(Math.random() * 1000)}` };
+  return {
+    id: `LK-${stamp}-${rnd}`,
+    invoiceNo: `INV/${stamp}/${rnd}`,
+    transactionId: `TRX${Date.now()}${Math.floor(Math.random() * 1000)}`,
+  };
 }

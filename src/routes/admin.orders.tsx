@@ -23,18 +23,52 @@ const TONE: Record<AdminOrder["status"], string> = {
 };
 
 const columns: Column<AdminOrder>[] = [
-  { key: "invoice", header: "Invoice", sortable: true, render: (r) => <span className="font-mono text-xs">{r.invoice}</span> },
-  { key: "customer", header: "Customer", sortable: true, render: (r) => (
-    <div><p className="font-medium">{r.customer}</p><p className="text-[11px] text-muted-foreground">{r.email}</p></div>
-  ) },
-  { key: "total", header: "Total", sortable: true, align: "right", render: (r) => <span className="tabular-nums">{formatRp(r.total)}</span> },
+  {
+    key: "invoice",
+    header: "Invoice",
+    sortable: true,
+    render: (r) => <span className="font-mono text-xs">{r.invoice}</span>,
+  },
+  {
+    key: "customer",
+    header: "Customer",
+    sortable: true,
+    render: (r) => (
+      <div>
+        <p className="font-medium">{r.customer}</p>
+        <p className="text-[11px] text-muted-foreground">{r.email}</p>
+      </div>
+    ),
+  },
+  {
+    key: "total",
+    header: "Total",
+    sortable: true,
+    align: "right",
+    render: (r) => <span className="tabular-nums">{formatRp(r.total)}</span>,
+  },
   { key: "paymentMethod", header: "Payment" },
-  { key: "status", header: "Status", render: (r) => (
-    <span className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${TONE[r.status]}`}>{r.status}</span>
-  ) },
-  { key: "createdAt", header: "Created", sortable: true, render: (r) => (
-    <span className="text-xs text-muted-foreground">{new Date(r.createdAt).toLocaleString()}</span>
-  ) },
+  {
+    key: "status",
+    header: "Status",
+    render: (r) => (
+      <span
+        className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium capitalize ${TONE[r.status]}`}
+      >
+        {r.status}
+      </span>
+    ),
+  },
+  {
+    key: "createdAt",
+    header: "Created",
+    sortable: true,
+    render: (r) => (
+      <span className="text-xs text-muted-foreground">
+        {new Date(r.createdAt).toLocaleString()}
+      </span>
+    ),
+  },
 ];
 
 function OrdersPage() {
@@ -43,7 +77,12 @@ function OrdersPage() {
       <AdminPageHeader
         title="Orders"
         description="Track, verify, and manage every transaction across the store."
-        actions={<Button variant="outline" size="sm" className="gap-1.5"><Download className="h-3.5 w-3.5" />Export</Button>}
+        actions={
+          <Button variant="outline" size="sm" className="gap-1.5">
+            <Download className="h-3.5 w-3.5" />
+            Export
+          </Button>
+        }
       />
       <div className="grid gap-3 sm:grid-cols-4">
         {[
@@ -53,17 +92,29 @@ function OrdersPage() {
           { label: "Refunded", value: 12, tone: "text-purple-600 dark:text-purple-400" },
         ].map((s) => (
           <div key={s.label} className="rounded-2xl border bg-background p-4">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{s.label}</p>
-            <p className={`mt-1 text-2xl font-bold tabular-nums ${s.tone}`}>{s.value.toLocaleString()}</p>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+              {s.label}
+            </p>
+            <p className={`mt-1 text-2xl font-bold tabular-nums ${s.tone}`}>
+              {s.value.toLocaleString()}
+            </p>
           </div>
         ))}
       </div>
-      <DataTable rows={adminOrders} columns={columns} bulkActions={(sel) => (
-        <>
-          <Button variant="ghost" size="sm" className="h-7">Mark processing ({sel.length})</Button>
-          <Button variant="ghost" size="sm" className="h-7">Export</Button>
-        </>
-      )} />
+      <DataTable
+        rows={adminOrders}
+        columns={columns}
+        bulkActions={(sel) => (
+          <>
+            <Button variant="ghost" size="sm" className="h-7">
+              Mark processing ({sel.length})
+            </Button>
+            <Button variant="ghost" size="sm" className="h-7">
+              Export
+            </Button>
+          </>
+        )}
+      />
     </div>
   );
 }

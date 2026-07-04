@@ -9,7 +9,11 @@ export const Route = createFileRoute("/newsletter")({
   head: () => ({
     meta: [
       { title: "Newsletter — Lumakara Store" },
-      { name: "description", content: "Subscribe to Lumakara newsletters — product news, tutorials, and exclusive offers." },
+      {
+        name: "description",
+        content:
+          "Subscribe to Lumakara newsletters — product news, tutorials, and exclusive offers.",
+      },
       { property: "og:title", content: "Lumakara Newsletter Center" },
       { property: "og:description", content: "Manage your Lumakara newsletter preferences." },
     ],
@@ -21,10 +25,30 @@ export const Route = createFileRoute("/newsletter")({
 type Pref = { key: string; title: string; text: string; on: boolean };
 
 const defaultPrefs: Pref[] = [
-  { key: "product", title: "Product news", text: "New drops, updates, and behind-the-scenes.", on: true },
-  { key: "tutorials", title: "Tutorials & guides", text: "Deep dives, tips, and playbooks from our team.", on: true },
-  { key: "offers", title: "Exclusive offers", text: "Vouchers, sales, and member-only perks.", on: false },
-  { key: "community", title: "Community events", text: "Meetups, AMAs, and live workshops.", on: false },
+  {
+    key: "product",
+    title: "Product news",
+    text: "New drops, updates, and behind-the-scenes.",
+    on: true,
+  },
+  {
+    key: "tutorials",
+    title: "Tutorials & guides",
+    text: "Deep dives, tips, and playbooks from our team.",
+    on: true,
+  },
+  {
+    key: "offers",
+    title: "Exclusive offers",
+    text: "Vouchers, sales, and member-only perks.",
+    on: false,
+  },
+  {
+    key: "community",
+    title: "Community events",
+    text: "Meetups, AMAs, and live workshops.",
+    on: false,
+  },
 ];
 
 function NewsletterPage() {
@@ -55,7 +79,9 @@ function NewsletterPage() {
       description="Subscribe once. Choose exactly what you want to hear about."
     >
       <form onSubmit={submit} className="rounded-3xl border border-border bg-card p-6">
-        <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Your email</label>
+        <label className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          Your email
+        </label>
         <div className="mt-2 flex flex-col gap-2 sm:flex-row">
           <div className="relative flex-1">
             <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -71,7 +97,13 @@ function NewsletterPage() {
             disabled={subscribed}
             className="press inline-flex items-center justify-center gap-1 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground disabled:opacity-70"
           >
-            {subscribed ? (<><Check className="h-4 w-4" /> Subscribed</>) : "Subscribe"}
+            {subscribed ? (
+              <>
+                <Check className="h-4 w-4" /> Subscribed
+              </>
+            ) : (
+              "Subscribe"
+            )}
           </button>
         </div>
       </form>
@@ -79,7 +111,13 @@ function NewsletterPage() {
       <h2 className="mt-10 mb-3 text-lg font-semibold tracking-tight">Preferences</h2>
       <div className="rounded-3xl border border-border bg-card">
         {prefs.map((p, i) => (
-          <div key={p.key} className={cn("flex items-center justify-between gap-4 px-6 py-4", i !== prefs.length - 1 && "border-b border-border")}>
+          <div
+            key={p.key}
+            className={cn(
+              "flex items-center justify-between gap-4 px-6 py-4",
+              i !== prefs.length - 1 && "border-b border-border",
+            )}
+          >
             <div>
               <p className="text-sm font-semibold">{p.title}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">{p.text}</p>
@@ -93,12 +131,19 @@ function NewsletterPage() {
                 p.on ? "bg-primary" : "bg-secondary",
               )}
             >
-              <span className={cn("inline-block h-5 w-5 transform rounded-full bg-background shadow-sm transition-transform", p.on ? "translate-x-5" : "translate-x-0.5")} />
+              <span
+                className={cn(
+                  "inline-block h-5 w-5 transform rounded-full bg-background shadow-sm transition-transform",
+                  p.on ? "translate-x-5" : "translate-x-0.5",
+                )}
+              />
             </button>
           </div>
         ))}
       </div>
-      <p className="mt-4 text-xs text-muted-foreground">You can unsubscribe from any email at any time.</p>
+      <p className="mt-4 text-xs text-muted-foreground">
+        You can unsubscribe from any email at any time.
+      </p>
     </ContentShell>
   );
 }

@@ -4,11 +4,34 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
 const shareTargets = [
-  { key: "whatsapp", label: "WhatsApp", href: (u: string, t: string) => `https://wa.me/?text=${encodeURIComponent(t + " " + u)}` },
-  { key: "telegram", label: "Telegram", href: (u: string, t: string) => `https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}` },
-  { key: "twitter", label: "X", href: (u: string, t: string) => `https://twitter.com/intent/tweet?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}` },
-  { key: "facebook", label: "Facebook", href: (u: string) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}` },
-  { key: "linkedin", label: "LinkedIn", href: (u: string) => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(u)}` },
+  {
+    key: "whatsapp",
+    label: "WhatsApp",
+    href: (u: string, t: string) => `https://wa.me/?text=${encodeURIComponent(t + " " + u)}`,
+  },
+  {
+    key: "telegram",
+    label: "Telegram",
+    href: (u: string, t: string) =>
+      `https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}`,
+  },
+  {
+    key: "twitter",
+    label: "X",
+    href: (u: string, t: string) =>
+      `https://twitter.com/intent/tweet?url=${encodeURIComponent(u)}&text=${encodeURIComponent(t)}`,
+  },
+  {
+    key: "facebook",
+    label: "Facebook",
+    href: (u: string) => `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(u)}`,
+  },
+  {
+    key: "linkedin",
+    label: "LinkedIn",
+    href: (u: string) =>
+      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(u)}`,
+  },
 ];
 
 export function SharePanel({ title, className }: { title: string; className?: string }) {

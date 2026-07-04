@@ -6,7 +6,10 @@ export const Route = createFileRoute("/partnership")({
   head: () => ({
     meta: [
       { title: "Partnership — Lumakara Store" },
-      { name: "description", content: "Partner with Lumakara Store — from tech integrations to co-marketing campaigns." },
+      {
+        name: "description",
+        content: "Partner with Lumakara Store — from tech integrations to co-marketing campaigns.",
+      },
       { property: "og:title", content: "Partner with Lumakara" },
       { property: "og:description", content: "Tech, sellers, and marketing partnerships." },
     ],
@@ -16,9 +19,21 @@ export const Route = createFileRoute("/partnership")({
 });
 
 const tracks = [
-  { Icon: Building2, title: "Sellers", text: "Publish your premium templates, tools, or services to a curated audience." },
-  { Icon: Handshake, title: "Tech partners", text: "Integrate your platform with Lumakara. Preferred listing and co-marketing." },
-  { Icon: TrendingUp, title: "Marketing", text: "Co-branded campaigns, sponsored content, and community events." },
+  {
+    Icon: Building2,
+    title: "Sellers",
+    text: "Publish your premium templates, tools, or services to a curated audience.",
+  },
+  {
+    Icon: Handshake,
+    title: "Tech partners",
+    text: "Integrate your platform with Lumakara. Preferred listing and co-marketing.",
+  },
+  {
+    Icon: TrendingUp,
+    title: "Marketing",
+    text: "Co-branded campaigns, sponsored content, and community events.",
+  },
 ];
 
 function PartnershipPage() {
@@ -32,7 +47,9 @@ function PartnershipPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         {tracks.map(({ Icon, title, text }) => (
           <div key={title} className="rounded-2xl border border-border bg-card p-6 lift">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 text-primary"><Icon className="h-5 w-5" /></span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 text-primary">
+              <Icon className="h-5 w-5" />
+            </span>
             <p className="mt-4 text-base font-semibold">{title}</p>
             <p className="mt-1 text-sm text-muted-foreground">{text}</p>
           </div>
@@ -40,8 +57,13 @@ function PartnershipPage() {
       </div>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-border bg-card p-6">
-        <p className="text-sm text-muted-foreground">Ready to talk? We reply within one business day.</p>
-        <Link to="/contact" className="press inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+        <p className="text-sm text-muted-foreground">
+          Ready to talk? We reply within one business day.
+        </p>
+        <Link
+          to="/contact"
+          className="press inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+        >
           Start a conversation
         </Link>
       </div>

@@ -54,7 +54,10 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 // Extra service metadata for the discovery listing.
-const serviceMeta: Record<string, { rating: number; orders: number; popularity: number; verified: boolean }> = {
+const serviceMeta: Record<
+  string,
+  { rating: number; orders: number; popularity: number; verified: boolean }
+> = {
   s1: { rating: 4.9, orders: 128, popularity: 96, verified: true },
   s2: { rating: 4.8, orders: 84, popularity: 78, verified: true },
   s3: { rating: 4.9, orders: 210, popularity: 88, verified: true },
@@ -90,8 +93,8 @@ function ServicesPage() {
             Ship your idea. We handle the rest.
           </h1>
           <p className="mt-2 text-sm text-muted-foreground sm:text-base">
-            Vetted teams for web, bots, infra, design, and maintenance — contracts,
-            milestones, and receipts included.
+            Vetted teams for web, bots, infra, design, and maintenance — contracts, milestones, and
+            receipts included.
           </p>
         </div>
 
@@ -129,7 +132,8 @@ function ServicesPage() {
 
         {/* Service list */}
         <p className="mt-6 text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground">{filtered.length}</span> services available
+          <span className="font-semibold text-foreground">{filtered.length}</span> services
+          available
         </p>
 
         {filtered.length === 0 ? (
@@ -140,7 +144,10 @@ function ServicesPage() {
             <h3 className="text-base font-semibold">No services match your search</h3>
             <Button
               className="press mt-5 rounded-full"
-              onClick={() => { setQ(""); setCategory("All"); }}
+              onClick={() => {
+                setQ("");
+                setCategory("All");
+              }}
             >
               Reset
             </Button>
@@ -158,8 +165,10 @@ function ServicesPage() {
                     )}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-800 text-brand-100 shadow-sm transition-transform duration-300 group-hover:scale-110 dark:bg-brand-100 dark:text-brand-800"
-                        style={{ transitionTimingFunction: "var(--ease-spring)" }}>
+                      <div
+                        className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-800 text-brand-100 shadow-sm transition-transform duration-300 group-hover:scale-110 dark:bg-brand-100 dark:text-brand-800"
+                        style={{ transitionTimingFunction: "var(--ease-spring)" }}
+                      >
                         <Icon className="h-5 w-5" />
                       </div>
                       {m?.verified && (
@@ -169,9 +178,7 @@ function ServicesPage() {
                       )}
                     </div>
 
-                    <h3 className="mt-4 text-base font-semibold tracking-tight">
-                      {s.title}
-                    </h3>
+                    <h3 className="mt-4 text-base font-semibold tracking-tight">{s.title}</h3>
                     <p className="mt-1.5 line-clamp-2 text-sm text-muted-foreground">
                       {s.description}
                     </p>

@@ -6,7 +6,10 @@ export const Route = createFileRoute("/offline")({
   head: () => ({
     meta: [
       { title: "Offline — Lumakara Store" },
-      { name: "description", content: "You are currently offline. We'll pick up where you left off." },
+      {
+        name: "description",
+        content: "You are currently offline. We'll pick up where you left off.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),

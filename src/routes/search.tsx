@@ -8,7 +8,10 @@ export const Route = createFileRoute("/search")({
   head: () => ({
     meta: [
       { title: "Search — Lumakara Store" },
-      { name: "description", content: "Search articles, FAQs, announcements, and release notes across Lumakara Store." },
+      {
+        name: "description",
+        content: "Search articles, FAQs, announcements, and release notes across Lumakara Store.",
+      },
       { name: "robots", content: "noindex" },
     ],
     links: [{ rel: "canonical", href: "/search" }],
@@ -16,7 +19,13 @@ export const Route = createFileRoute("/search")({
   component: SearchPage,
 });
 
-type Result = { kind: "article" | "faq" | "announcement" | "release"; title: string; text: string; to: string; params?: Record<string, string> };
+type Result = {
+  kind: "article" | "faq" | "announcement" | "release";
+  title: string;
+  text: string;
+  to: string;
+  params?: Record<string, string>;
+};
 
 function SearchPage() {
   const [q, setQ] = useState("");
@@ -26,8 +35,18 @@ function SearchPage() {
     if (!term) return [];
     const res: Result[] = [];
     articles.forEach((a) => {
-      if (a.title.toLowerCase().includes(term) || a.excerpt.toLowerCase().includes(term) || a.tags.some((t) => t.toLowerCase().includes(term))) {
-        res.push({ kind: "article", title: a.title, text: a.excerpt, to: "/blog/$slug", params: { slug: a.slug } });
+      if (
+        a.title.toLowerCase().includes(term) ||
+        a.excerpt.toLowerCase().includes(term) ||
+        a.tags.some((t) => t.toLowerCase().includes(term))
+      ) {
+        res.push({
+          kind: "article",
+          title: a.title,
+          text: a.excerpt,
+          to: "/blog/$slug",
+          params: { slug: a.slug },
+        });
       }
     });
     faqGroups.forEach((g) => {
@@ -44,7 +63,12 @@ function SearchPage() {
     });
     releaseNotes.forEach((r) => {
       if (r.version.includes(term) || r.highlights.some((h) => h.toLowerCase().includes(term))) {
-        res.push({ kind: "release", title: `v${r.version}`, text: r.highlights.join(" · "), to: "/releases" });
+        res.push({
+          kind: "release",
+          title: `v${r.version}`,
+          text: r.highlights.join(" · "),
+          to: "/releases",
+        });
       }
     });
     return res.slice(0, 40);
@@ -91,8 +115,8 @@ function SearchPage() {
             return (
               <li key={i}>
                 <Link
-                  to={r.to as any}
-                  params={r.params as any}
+                  to={r.to}
+                  params={r.params}
                   className="flex items-start gap-3 rounded-2xl border border-border bg-card px-5 py-4 lift"
                 >
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary/10 text-primary">
@@ -101,7 +125,9 @@ function SearchPage() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <p className="truncate text-sm font-semibold">{r.title}</p>
-                      <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-secondary-foreground">{r.kind}</span>
+                      <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-secondary-foreground">
+                        {r.kind}
+                      </span>
                     </div>
                     <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{r.text}</p>
                   </div>

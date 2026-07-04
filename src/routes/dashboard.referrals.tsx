@@ -42,7 +42,9 @@ function ReferralsPage() {
         <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-100/10 blur-2xl" />
         <div className="relative grid gap-4 md:grid-cols-2">
           <div>
-            <p className="text-xs uppercase tracking-widest text-brand-100/70">Your referral code</p>
+            <p className="text-xs uppercase tracking-widest text-brand-100/70">
+              Your referral code
+            </p>
             <div className="mt-2 flex items-center gap-2">
               <code className="rounded-lg bg-brand-100/15 px-3 py-2 font-mono text-lg font-bold tracking-widest backdrop-blur">
                 {code}
@@ -51,7 +53,10 @@ function ReferralsPage() {
                 size="sm"
                 variant="secondary"
                 onClick={() => copy(code)}
-                className={cn("bg-brand-100 text-brand-900 hover:bg-brand-100/90", copied && "bg-emerald-400")}
+                className={cn(
+                  "bg-brand-100 text-brand-900 hover:bg-brand-100/90",
+                  copied && "bg-emerald-400",
+                )}
               >
                 <Copy className="h-3.5 w-3.5" /> Copy
               </Button>
@@ -63,20 +68,34 @@ function ReferralsPage() {
               <code className="min-w-0 flex-1 truncate rounded-lg bg-brand-100/15 px-3 py-2 font-mono text-xs backdrop-blur">
                 {link}
               </code>
-              <Button size="sm" variant="secondary" onClick={() => copy(link)} className="bg-brand-100 text-brand-900 hover:bg-brand-100/90">
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => copy(link)}
+                className="bg-brand-100 text-brand-900 hover:bg-brand-100/90"
+              >
                 <Share2 className="h-3.5 w-3.5" />
               </Button>
             </div>
           </div>
         </div>
         <div className="relative mt-5 flex flex-wrap gap-2">
-          <Button variant="secondary" className="bg-brand-100/15 text-brand-50 hover:bg-brand-100/25">
+          <Button
+            variant="secondary"
+            className="bg-brand-100/15 text-brand-50 hover:bg-brand-100/25"
+          >
             <MessageCircle className="h-4 w-4" /> WhatsApp
           </Button>
-          <Button variant="secondary" className="bg-brand-100/15 text-brand-50 hover:bg-brand-100/25">
+          <Button
+            variant="secondary"
+            className="bg-brand-100/15 text-brand-50 hover:bg-brand-100/25"
+          >
             <Send className="h-4 w-4" /> Telegram
           </Button>
-          <Button variant="secondary" className="bg-brand-100/15 text-brand-50 hover:bg-brand-100/25">
+          <Button
+            variant="secondary"
+            className="bg-brand-100/15 text-brand-50 hover:bg-brand-100/25"
+          >
             <Mail className="h-4 w-4" /> Email
           </Button>
         </div>
@@ -90,7 +109,10 @@ function ReferralsPage() {
               <p className="text-xs font-semibold uppercase tracking-widest">{s.label}</p>
             </div>
             <p className="mt-1 text-2xl font-bold tabular-nums">
-              <AnimatedCounter value={s.value} /> {s.suffix ? <span className="text-sm font-medium text-muted-foreground">{s.suffix}</span> : null}
+              <AnimatedCounter value={s.value} />{" "}
+              {s.suffix ? (
+                <span className="text-sm font-medium text-muted-foreground">{s.suffix}</span>
+              ) : null}
             </p>
           </Card>
         ))}

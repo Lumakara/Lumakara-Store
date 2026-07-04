@@ -6,7 +6,10 @@ type Crumb = { label: string; to?: string; params?: Record<string, string> };
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1 text-xs text-muted-foreground">
-      <Link to="/" className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 hover:bg-secondary hover:text-foreground">
+      <Link
+        to="/"
+        className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 hover:bg-secondary hover:text-foreground"
+      >
         <Home className="h-3 w-3" />
         <span>Home</span>
       </Link>

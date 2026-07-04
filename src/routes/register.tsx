@@ -1,6 +1,16 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Mail, Lock, User as UserIcon, AtSign, Loader2, ArrowRight, CheckCircle2, Globe, Languages } from "lucide-react";
+import {
+  Mail,
+  Lock,
+  User as UserIcon,
+  AtSign,
+  Loader2,
+  ArrowRight,
+  CheckCircle2,
+  Globe,
+  Languages,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { AuthLayout, GoogleButton } from "@/components/auth-layout";

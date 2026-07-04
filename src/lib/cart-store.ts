@@ -28,10 +28,38 @@ export type Voucher = {
 };
 
 export const availableVouchers: Voucher[] = [
-  { code: "WELCOME10", label: "10% off first order", kind: "percent", value: 10, minSpend: 100000, expiresAt: "2026-12-31" },
-  { code: "LUMA50K", label: "Rp 50,000 off", kind: "flat", value: 50000, minSpend: 300000, expiresAt: "2026-12-31" },
-  { code: "FLASH15", label: "15% off flash sale", kind: "percent", value: 15, minSpend: 200000, expiresAt: "2026-08-31" },
-  { code: "PRO25", label: "25% off Pro licenses", kind: "percent", value: 25, minSpend: 500000, expiresAt: "2026-10-15" },
+  {
+    code: "WELCOME10",
+    label: "10% off first order",
+    kind: "percent",
+    value: 10,
+    minSpend: 100000,
+    expiresAt: "2026-12-31",
+  },
+  {
+    code: "LUMA50K",
+    label: "Rp 50,000 off",
+    kind: "flat",
+    value: 50000,
+    minSpend: 300000,
+    expiresAt: "2026-12-31",
+  },
+  {
+    code: "FLASH15",
+    label: "15% off flash sale",
+    kind: "percent",
+    value: 15,
+    minSpend: 200000,
+    expiresAt: "2026-08-31",
+  },
+  {
+    code: "PRO25",
+    label: "25% off Pro licenses",
+    kind: "percent",
+    value: 25,
+    minSpend: 500000,
+    expiresAt: "2026-10-15",
+  },
 ];
 
 type State = {
@@ -60,7 +88,9 @@ function loadInitial(): State {
         pointsBalance: p.pointsBalance ?? 12500,
       };
     }
-  } catch {}
+  } catch {
+    /* empty */
+  }
   return { items: [], wishlist: new Set(), voucher: null, pointsUsed: 0, pointsBalance: 12500 };
 }
 
@@ -80,7 +110,9 @@ function persist() {
         pointsBalance: state.pointsBalance,
       }),
     );
-  } catch {}
+  } catch {
+    /* empty */
+  }
 }
 
 function emit() {
@@ -246,7 +278,8 @@ export function computeTotals(items: CartItem[], voucher: Voucher | null, points
   const productDiscount = Math.max(0, originalTotal - subtotal);
   let voucherDiscount = 0;
   if (voucher && subtotal >= (voucher.minSpend ?? 0)) {
-    voucherDiscount = voucher.kind === "flat" ? voucher.value : Math.floor((subtotal * voucher.value) / 100);
+    voucherDiscount =
+      voucher.kind === "flat" ? voucher.value : Math.floor((subtotal * voucher.value) / 100);
   }
   const pointsDiscount = Math.min(pointsUsed, subtotal - voucherDiscount);
   const serviceFee = active.length > 0 ? 2500 : 0;

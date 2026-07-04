@@ -8,9 +8,15 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
       { title: "Contact — Lumakara Store" },
-      { name: "description", content: "Get in touch with Lumakara — via email, WhatsApp, Telegram, or the contact form." },
+      {
+        name: "description",
+        content: "Get in touch with Lumakara — via email, WhatsApp, Telegram, or the contact form.",
+      },
       { property: "og:title", content: "Contact Lumakara" },
-      { property: "og:description", content: "Reach the Lumakara team — we usually reply within one business day." },
+      {
+        property: "og:description",
+        content: "Reach the Lumakara team — we usually reply within one business day.",
+      },
     ],
     links: [{ rel: "canonical", href: "/contact" }],
   }),
@@ -51,32 +57,62 @@ function ContactPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-foreground">Name</label>
-              <input required name="name" placeholder="Your full name" className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+              <input
+                required
+                name="name"
+                placeholder="Your full name"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+              />
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-foreground">Email</label>
-              <input required type="email" name="email" placeholder="you@example.com" className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+              <input
+                required
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+              />
             </div>
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-semibold text-foreground">Subject</label>
-              <input required name="subject" placeholder="What's this about?" className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+              <input
+                required
+                name="subject"
+                placeholder="What's this about?"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+              />
             </div>
             <div className="sm:col-span-2">
               <label className="mb-1.5 block text-xs font-semibold text-foreground">Message</label>
-              <textarea required rows={6} name="message" placeholder="Tell us more…" className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
+              <textarea
+                required
+                rows={6}
+                name="message"
+                placeholder="Tell us more…"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+              />
             </div>
           </div>
           <button
             disabled={loading}
             className="press mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-sm disabled:opacity-70 sm:w-auto"
           >
-            {loading ? "Sending…" : (<>Send message <Send className="h-4 w-4" /></>)}
+            {loading ? (
+              "Sending…"
+            ) : (
+              <>
+                Send message <Send className="h-4 w-4" />
+              </>
+            )}
           </button>
         </form>
 
         <aside className="space-y-4">
           <div className="rounded-3xl border border-border bg-card p-6">
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Reach us</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              Reach us
+            </p>
             <ul className="mt-4 space-y-3">
               {contactChannels.map(({ Icon, label, value }) => (
                 <li key={label} className="flex items-start gap-3">
@@ -93,7 +129,9 @@ function ContactPage() {
           </div>
 
           <div className="rounded-3xl border border-border bg-card p-6">
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Social</p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+              Social
+            </p>
             <div className="mt-4 flex gap-2">
               {[Twitter, Instagram, Github].map((Icon, i) => (
                 <a

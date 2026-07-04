@@ -38,10 +38,7 @@ export function NewsletterSection() {
             One thoughtful email a week. No spam, unsubscribe anytime.
           </p>
 
-          <form
-            onSubmit={submit}
-            className="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row"
-          >
+          <form onSubmit={submit} className="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row">
             <input
               type="email"
               value={email}

@@ -2,14 +2,23 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { ContentShell } from "@/components/content-shell";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { faqGroups } from "@/lib/content-data";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
       { title: "FAQ — Lumakara Store" },
-      { name: "description", content: "Answers to common questions about accounts, orders, payments, products, services, downloads, and support." },
+      {
+        name: "description",
+        content:
+          "Answers to common questions about accounts, orders, payments, products, services, downloads, and support.",
+      },
       { property: "og:title", content: "Lumakara FAQ" },
       { property: "og:description", content: "Frequently asked questions about Lumakara Store." },
     ],
@@ -43,7 +52,9 @@ function FaqPage() {
     return faqGroups
       .map((g) => ({
         ...g,
-        items: g.items.filter((it) => it.q.toLowerCase().includes(term) || it.a.toLowerCase().includes(term)),
+        items: g.items.filter(
+          (it) => it.q.toLowerCase().includes(term) || it.a.toLowerCase().includes(term),
+        ),
       }))
       .filter((g) => g.items.length > 0);
   }, [q]);
@@ -68,7 +79,9 @@ function FaqPage() {
       {filteredGroups.length === 0 ? (
         <div className="mt-10 rounded-2xl border border-dashed border-border p-10 text-center">
           <p className="text-sm font-medium">No FAQs match your search</p>
-          <p className="mt-1 text-xs text-muted-foreground">Try a different keyword or clear the search.</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            Try a different keyword or clear the search.
+          </p>
         </div>
       ) : (
         <div className="mt-10 space-y-10">
@@ -78,9 +91,15 @@ function FaqPage() {
               <div className="rounded-2xl border border-border bg-card px-5">
                 <Accordion type="single" collapsible>
                   {g.items.map((it, i) => (
-                    <AccordionItem key={i} value={`${g.id}-${i}`} className="border-b last:border-b-0">
+                    <AccordionItem
+                      key={i}
+                      value={`${g.id}-${i}`}
+                      className="border-b last:border-b-0"
+                    >
                       <AccordionTrigger className="text-sm font-medium">{it.q}</AccordionTrigger>
-                      <AccordionContent className="text-sm text-muted-foreground">{it.a}</AccordionContent>
+                      <AccordionContent className="text-sm text-muted-foreground">
+                        {it.a}
+                      </AccordionContent>
                     </AccordionItem>
                   ))}
                 </Accordion>

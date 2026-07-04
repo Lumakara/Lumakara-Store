@@ -25,9 +25,7 @@ export function ProductGridSection({
             {eyebrow}
           </div>
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
-          {subtitle && (
-            <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
-          )}
+          {subtitle && <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>}
         </div>
         <Button variant="ghost" className="press hidden rounded-full sm:inline-flex" size="sm">
           View all <ArrowRight className="h-4 w-4" />

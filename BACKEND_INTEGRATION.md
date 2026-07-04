@@ -7,21 +7,21 @@ with real HTTP calls — component code should not need to change.
 
 ## Service surfaces
 
-| Domain          | Service module                          | Mock source                     |
-| --------------- | --------------------------------------- | ------------------------------- |
-| Auth            | `services/auth.service.ts`              | `mockUsers`                     |
-| Products        | `services/products.service.ts`          | `mockProducts`, `mockCategories`|
-| Orders          | `services/orders.service.ts`            | `mockOrders`                    |
-| Notifications   | `services/notifications.service.ts`     | `mockNotifications`             |
-| Services (catalog) | *(add `services.service.ts`)*        | `mockServices`                  |
-| Licenses        | *(add `licenses.service.ts`)*           | `mockLicenses`                  |
-| Downloads       | *(add `downloads.service.ts`)*          | `mockDownloads`                 |
-| Reviews         | *(add `reviews.service.ts`)*            | `mockReviews`                   |
-| Blog            | *(add `blog.service.ts`)*               | `mockArticles`                  |
-| Vouchers        | *(add `vouchers.service.ts`)*           | `mockVouchers`                  |
-| Rewards         | *(add `rewards.service.ts`)*            | `mockRewardBalance`             |
-| Dashboard stats | *(add `dashboard.service.ts`)*          | `mockDashboardStats`            |
-| Support tickets | *(add `tickets.service.ts`)*            | `mockTickets`                   |
+| Domain             | Service module                      | Mock source                      |
+| ------------------ | ----------------------------------- | -------------------------------- |
+| Auth               | `services/auth.service.ts`          | `mockUsers`                      |
+| Products           | `services/products.service.ts`      | `mockProducts`, `mockCategories` |
+| Orders             | `services/orders.service.ts`        | `mockOrders`                     |
+| Notifications      | `services/notifications.service.ts` | `mockNotifications`              |
+| Services (catalog) | _(add `services.service.ts`)_       | `mockServices`                   |
+| Licenses           | _(add `licenses.service.ts`)_       | `mockLicenses`                   |
+| Downloads          | _(add `downloads.service.ts`)_      | `mockDownloads`                  |
+| Reviews            | _(add `reviews.service.ts`)_        | `mockReviews`                    |
+| Blog               | _(add `blog.service.ts`)_           | `mockArticles`                   |
+| Vouchers           | _(add `vouchers.service.ts`)_       | `mockVouchers`                   |
+| Rewards            | _(add `rewards.service.ts`)_        | `mockRewardBalance`              |
+| Dashboard stats    | _(add `dashboard.service.ts`)_      | `mockDashboardStats`             |
+| Support tickets    | _(add `tickets.service.ts`)_        | `mockTickets`                    |
 
 ## Expected endpoints
 
@@ -29,6 +29,7 @@ Suggested REST surface — server functions (`createServerFn`) or Cloud
 routes (`src/routes/api/*`) can implement any of these.
 
 ### Auth
+
 - `POST /api/auth/login`
 - `POST /api/auth/register`
 - `POST /api/auth/logout`
@@ -39,6 +40,7 @@ routes (`src/routes/api/*`) can implement any of these.
 - `POST /api/auth/oauth/apple/callback`
 
 ### Catalog & search
+
 - `GET  /api/products` — filters: `category`, `q`, `sort`, `page`
 - `GET  /api/products/:id`
 - `GET  /api/categories`
@@ -47,6 +49,7 @@ routes (`src/routes/api/*`) can implement any of these.
 - `GET  /api/recommendations?userId=`
 
 ### Commerce
+
 - `POST /api/cart` (server-persisted cart, optional)
 - `POST /api/checkout/session` → returns payment intent / redirect URL
 - `POST /api/orders`
@@ -54,6 +57,7 @@ routes (`src/routes/api/*`) can implement any of these.
 - `POST /api/invoices/:id/pdf` — returns signed URL
 
 ### Payments (webhook placeholders)
+
 - `POST /api/public/webhooks/stripe`
 - `POST /api/public/webhooks/paddle`
 - `POST /api/public/webhooks/xendit`
@@ -62,10 +66,12 @@ All webhook routes MUST verify signatures before processing (see
 `public-api-endpoints` knowledge).
 
 ### Downloads & uploads
+
 - `POST /api/uploads/sign` — returns signed URL for direct-to-S3 upload
 - `GET  /api/downloads/:id` — returns short-lived signed URL
 
 ### User area
+
 - `GET  /api/me/licenses`
 - `GET  /api/me/downloads`
 - `GET  /api/me/wishlist`
@@ -82,6 +88,7 @@ All webhook routes MUST verify signatures before processing (see
 - `PATCH /api/me/profile` — profile synchronization
 
 ### Analytics
+
 - `POST /api/analytics/event` — batched client event ingest
 - Recommended providers: PostHog, Plausible, or a Cloud pipeline.
 

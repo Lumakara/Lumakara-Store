@@ -18,7 +18,9 @@ export function BlogSection() {
           </h2>
         </div>
         <Button asChild variant="ghost" className="hidden rounded-full sm:inline-flex" size="sm">
-          <Link to="/blog">All articles <ArrowRight className="h-4 w-4" /></Link>
+          <Link to="/blog">
+            All articles <ArrowRight className="h-4 w-4" />
+          </Link>
         </Button>
       </div>
 
@@ -31,8 +33,10 @@ export function BlogSection() {
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card lift"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-brand-100 to-brand-400/40 dark:from-brand-800 dark:to-brand-900">
-                <div className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 group-hover:scale-105 dark:text-brand-100/30"
-                  style={{ transitionTimingFunction: "var(--ease-apple)" }}>
+                <div
+                  className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 group-hover:scale-105 dark:text-brand-100/30"
+                  style={{ transitionTimingFunction: "var(--ease-apple)" }}
+                >
                   <ImageIcon className="h-10 w-10" strokeWidth={1.5} />
                 </div>
                 <span className="absolute left-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-[10px] font-semibold text-primary shadow-sm backdrop-blur">

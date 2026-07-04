@@ -7,10 +7,9 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function ReviewsSection() {
-  const [ref, api] = useEmblaCarousel(
-    { loop: true, align: "start", slidesToScroll: 1 },
-    [Autoplay({ delay: 5000, stopOnInteraction: true })],
-  );
+  const [ref, api] = useEmblaCarousel({ loop: true, align: "start", slidesToScroll: 1 }, [
+    Autoplay({ delay: 5000, stopOnInteraction: true }),
+  ]);
   const [sel, setSel] = useState(0);
 
   useEffect(() => {
@@ -30,9 +29,7 @@ export function ReviewsSection() {
           <div className="mb-2 text-xs font-medium uppercase tracking-widest text-primary/80">
             Loved by makers
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            What customers say
-          </h2>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">What customers say</h2>
         </div>
         <div className="hidden gap-1 sm:flex">
           <Button
@@ -70,9 +67,7 @@ export function ReviewsSection() {
                       key={s}
                       className={cn(
                         "h-4 w-4",
-                        s < Math.floor(r.rating)
-                          ? "fill-warning text-warning"
-                          : "text-muted",
+                        s < Math.floor(r.rating) ? "fill-warning text-warning" : "text-muted",
                       )}
                     />
                   ))}
@@ -87,13 +82,9 @@ export function ReviewsSection() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
                       <span className="truncate text-sm font-semibold">{r.name}</span>
-                      {r.verified && (
-                        <BadgeCheck className="h-3.5 w-3.5 text-primary" />
-                      )}
+                      {r.verified && <BadgeCheck className="h-3.5 w-3.5 text-primary" />}
                     </div>
-                    <div className="truncate text-xs text-muted-foreground">
-                      {r.role}
-                    </div>
+                    <div className="truncate text-xs text-muted-foreground">{r.role}</div>
                   </div>
                 </div>
               </article>

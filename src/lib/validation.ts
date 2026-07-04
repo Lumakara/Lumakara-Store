@@ -16,30 +16,34 @@ export const patterns = {
 
 export const required =
   (message = "This field is required"): Validator =>
-  (v) => (v == null || String(v).trim() === "" ? message : null);
+  (v) =>
+    v == null || String(v).trim() === "" ? message : null;
 
 export const minLength =
   (n: number, message?: string): Validator =>
-  (v) => (String(v ?? "").length < n ? message ?? `Must be at least ${n} characters` : null);
+  (v) =>
+    String(v ?? "").length < n ? (message ?? `Must be at least ${n} characters`) : null;
 
 export const maxLength =
   (n: number, message?: string): Validator =>
-  (v) => (String(v ?? "").length > n ? message ?? `Must be at most ${n} characters` : null);
+  (v) =>
+    String(v ?? "").length > n ? (message ?? `Must be at most ${n} characters`) : null;
 
 export const matches =
   (regex: RegExp, message: string): Validator =>
-  (v) => (regex.test(String(v ?? "")) ? null : message);
+  (v) =>
+    regex.test(String(v ?? "")) ? null : message;
 
 export const email = (message = "Enter a valid email"): Validator =>
   matches(patterns.email, message);
 
-export const strongPassword = (
-  message = "8+ chars with upper, lower, and a number",
-): Validator => matches(patterns.strongPassword, message);
+export const strongPassword = (message = "8+ chars with upper, lower, and a number"): Validator =>
+  matches(patterns.strongPassword, message);
 
 export const sameAs =
   (other: string, message = "Values do not match"): Validator =>
-  (v) => (String(v ?? "") === other ? null : message);
+  (v) =>
+    String(v ?? "") === other ? null : message;
 
 /** Compose multiple validators; returns the first error or null. */
 export const compose =

@@ -1,15 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  Star,
-  Heart,
-  Eye,
-  ShoppingBag,
-  Zap,
-  ImageIcon,
-  BadgeCheck,
-  Scale,
-} from "lucide-react";
+import { Star, Heart, Eye, ShoppingBag, Zap, ImageIcon, BadgeCheck, Scale } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -91,8 +82,10 @@ export function ProductCard({
     return (
       <article className="group flex gap-4 rounded-2xl border border-border bg-card p-3 lift sm:p-4">
         <div className="relative aspect-square h-28 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-brand-100 to-brand-400/40 sm:h-40 dark:from-brand-800 dark:to-brand-900">
-          <div className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 group-hover:scale-105 dark:text-brand-100/30"
-            style={{ transitionTimingFunction: "var(--ease-apple)" }}>
+          <div
+            className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 group-hover:scale-105 dark:text-brand-100/30"
+            style={{ transitionTimingFunction: "var(--ease-apple)" }}
+          >
             <ImageIcon className="h-8 w-8" strokeWidth={1.5} />
           </div>
           {product.tag && (
@@ -140,7 +133,10 @@ export function ProductCard({
                   isWished ? "fill-destructive text-destructive" : "text-foreground",
                   heartAnim && "scale-150",
                 )}
-                style={{ transitionTimingFunction: "var(--ease-spring)", transitionDuration: "400ms" }}
+                style={{
+                  transitionTimingFunction: "var(--ease-spring)",
+                  transitionDuration: "400ms",
+                }}
               />
             </button>
           </div>
@@ -156,9 +152,7 @@ export function ProductCard({
             {product.stockLeft !== undefined && (
               <>
                 <span>·</span>
-                <span className="font-medium text-destructive">
-                  {product.stockLeft} left
-                </span>
+                <span className="font-medium text-destructive">{product.stockLeft} left</span>
               </>
             )}
           </div>
@@ -181,12 +175,22 @@ export function ProductCard({
             </div>
             <div className="flex items-center gap-1.5">
               {onQuickPreview && (
-                <Button size="sm" variant="ghost" onClick={onPreview} className="press h-9 rounded-full">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={onPreview}
+                  className="press h-9 rounded-full"
+                >
                   <Eye className="h-4 w-4" />
                   <span className="hidden md:inline">Preview</span>
                 </Button>
               )}
-              <Button size="sm" variant="outline" onClick={onCart} className="press h-9 rounded-full">
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={onCart}
+                className="press h-9 rounded-full"
+              >
                 <ShoppingBag className="h-4 w-4" />
                 <span className="hidden sm:inline">Cart</span>
               </Button>
@@ -208,8 +212,10 @@ export function ProductCard({
       )}
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-gradient-to-br from-brand-100 to-brand-400/40 dark:from-brand-800 dark:to-brand-900">
-        <div className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 group-hover:scale-110 dark:text-brand-100/30"
-          style={{ transitionTimingFunction: "var(--ease-apple)" }}>
+        <div
+          className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 group-hover:scale-110 dark:text-brand-100/30"
+          style={{ transitionTimingFunction: "var(--ease-apple)" }}
+        >
           <ImageIcon className="h-10 w-10" strokeWidth={1.5} />
         </div>
 
@@ -295,7 +301,10 @@ export function ProductCard({
         <Link
           to="/product/$id"
           params={{ id: product.id }}
-          className={cn("mt-1 line-clamp-2 font-semibold outline-none hover:text-primary focus-visible:text-primary", compact ? "text-sm" : "text-sm sm:text-[15px]")}
+          className={cn(
+            "mt-1 line-clamp-2 font-semibold outline-none hover:text-primary focus-visible:text-primary",
+            compact ? "text-sm" : "text-sm sm:text-[15px]",
+          )}
         >
           <h3>{product.title}</h3>
         </Link>

@@ -120,7 +120,10 @@ export async function signIn(email: string, _password: string) {
   await new Promise((r) => setTimeout(r, 700));
   state.user = makeDemoUser({
     email,
-    fullName: email.split("@")[0].replace(/\W+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+    fullName: email
+      .split("@")[0]
+      .replace(/\W+/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase()),
   });
   persist();
   emit();

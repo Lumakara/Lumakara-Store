@@ -1,20 +1,7 @@
 import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import {
-  Star,
-  Heart,
-  ShoppingBag,
-  Zap,
-  BadgeCheck,
-  ImageIcon,
-  Check,
-} from "lucide-react";
+import { Star, Heart, ShoppingBag, Zap, BadgeCheck, ImageIcon, Check } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { formatRupiah, type Product } from "@/lib/home-data";
@@ -157,17 +144,10 @@ export function ProductQuickPreview({
                 className="press h-11 w-11 shrink-0 rounded-full"
               >
                 <Heart
-                  className={cn(
-                    "h-4 w-4",
-                    isWished ? "fill-destructive text-destructive" : "",
-                  )}
+                  className={cn("h-4 w-4", isWished ? "fill-destructive text-destructive" : "")}
                 />
               </Button>
-              <Button
-                variant="outline"
-                onClick={buy}
-                className="press h-11 flex-1 rounded-full"
-              >
+              <Button variant="outline" onClick={buy} className="press h-11 flex-1 rounded-full">
                 <ShoppingBag className="h-4 w-4" /> Add to cart
               </Button>
               <Button onClick={buy} className="press h-11 flex-1 rounded-full">

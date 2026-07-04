@@ -12,14 +12,15 @@ export function BottomNav() {
     { to: "/" as const, label: "Home", icon: Home },
     { to: "/products" as const, label: "Products", icon: LayoutGrid },
     { to: "/cart" as const, label: "Cart", icon: ShoppingBag },
-    { to: (user ? "/dashboard" : "/login") as "/dashboard" | "/login", label: user ? "Account" : "Sign in", icon: User },
+    {
+      to: (user ? "/dashboard" : "/login") as "/dashboard" | "/login",
+      label: user ? "Account" : "Sign in",
+      icon: User,
+    },
   ];
 
   return (
-    <nav
-      aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 md:hidden pb-safe"
-    >
+    <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 md:hidden pb-safe">
       <div className="glass mx-3 mb-3 flex items-center justify-around rounded-3xl border border-border/70 px-2 py-2 shadow-lg">
         {items.map(({ to, label, icon: Icon }) => (
           <Link

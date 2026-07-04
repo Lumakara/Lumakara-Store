@@ -7,7 +7,10 @@ export const Route = createFileRoute("/press")({
   head: () => ({
     meta: [
       { title: "Press Kit — Lumakara Store" },
-      { name: "description", content: "Brand assets, logos, and press resources for Lumakara Store." },
+      {
+        name: "description",
+        content: "Brand assets, logos, and press resources for Lumakara Store.",
+      },
       { property: "og:title", content: "Lumakara Press Kit" },
       { property: "og:description", content: "Brand assets and press resources." },
     ],
@@ -17,9 +20,21 @@ export const Route = createFileRoute("/press")({
 });
 
 const kits = [
-  { Icon: ImageIcon, title: "Logo pack", text: "Primary and secondary logos in SVG, PNG, and PDF." },
-  { Icon: FileText, title: "Fact sheet", text: "Company overview, milestones, and leadership bios." },
-  { Icon: ImageIcon, title: "Product screenshots", text: "High-resolution product and dashboard imagery." },
+  {
+    Icon: ImageIcon,
+    title: "Logo pack",
+    text: "Primary and secondary logos in SVG, PNG, and PDF.",
+  },
+  {
+    Icon: FileText,
+    title: "Fact sheet",
+    text: "Company overview, milestones, and leadership bios.",
+  },
+  {
+    Icon: ImageIcon,
+    title: "Product screenshots",
+    text: "High-resolution product and dashboard imagery.",
+  },
 ];
 
 function PressPage() {
@@ -33,7 +48,9 @@ function PressPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         {kits.map(({ Icon, title, text }) => (
           <div key={title} className="rounded-2xl border border-border bg-card p-5 lift">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 text-primary"><Icon className="h-5 w-5" /></span>
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 text-primary">
+              <Icon className="h-5 w-5" />
+            </span>
             <p className="mt-3 text-sm font-semibold">{title}</p>
             <p className="mt-1 text-xs text-muted-foreground">{text}</p>
             <button
@@ -47,8 +64,13 @@ function PressPage() {
       </div>
 
       <div className="mt-10 rounded-3xl border border-border bg-card p-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Media contact</p>
-        <p className="mt-2 text-sm">For interviews, quotes, or partnership inquiries — email <span className="font-semibold">press@lumakara.example</span>.</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          Media contact
+        </p>
+        <p className="mt-2 text-sm">
+          For interviews, quotes, or partnership inquiries — email{" "}
+          <span className="font-semibold">press@lumakara.example</span>.
+        </p>
       </div>
     </ContentShell>
   );

@@ -8,7 +8,13 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ReadingProgress } from "@/components/reading-progress";
 import { SharePanel } from "@/components/share-panel";
 import { Reveal } from "@/components/reveal";
-import { articles, authors, articleUrl, readingProgressForHeadings, type ArticleBlock } from "@/lib/content-data";
+import {
+  articles,
+  authors,
+  articleUrl,
+  readingProgressForHeadings,
+  type ArticleBlock,
+} from "@/lib/content-data";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
@@ -20,7 +26,9 @@ export const Route = createFileRoute("/blog/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Article not found — Lumakara" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [{ title: "Article not found — Lumakara" }, { name: "robots", content: "noindex" }],
+      };
     }
     const a = loaderData.article;
     return {
@@ -61,8 +69,13 @@ function ArticleNotFound() {
       <AppHeader />
       <main className="container-app py-20 text-center">
         <h1 className="text-3xl font-semibold tracking-tight">Article not found</h1>
-        <p className="mt-2 text-sm text-muted-foreground">The article you're looking for may have moved.</p>
-        <Link to="/blog" className="press mt-6 inline-flex items-center gap-1 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground">
+        <p className="mt-2 text-sm text-muted-foreground">
+          The article you're looking for may have moved.
+        </p>
+        <Link
+          to="/blog"
+          className="press mt-6 inline-flex items-center gap-1 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground"
+        >
           <ArrowLeft className="h-4 w-4" /> Back to blog
         </Link>
       </main>
@@ -99,10 +112,20 @@ function ArticlePage() {
   }, [toc]);
 
   const related = articles
-    .filter((a) => a.slug !== article.slug && (a.category === article.category || a.tags.some((t) => article.tags.includes(t))))
+    .filter(
+      (a) =>
+        a.slug !== article.slug &&
+        (a.category === article.category || a.tags.some((t) => article.tags.includes(t))),
+    )
     .slice(0, 3);
-  const latest = [...articles].filter((a) => a.slug !== article.slug).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3);
-  const popular = [...articles].filter((a) => a.slug !== article.slug).sort((a, b) => b.views - a.views).slice(0, 3);
+  const latest = [...articles]
+    .filter((a) => a.slug !== article.slug)
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 3);
+  const popular = [...articles]
+    .filter((a) => a.slug !== article.slug)
+    .sort((a, b) => b.views - a.views)
+    .slice(0, 3);
 
   return (
     <div className="min-h-dvh bg-background text-foreground">
@@ -110,7 +133,13 @@ function ArticlePage() {
       <AppHeader />
       <main className="animate-[fade-in_0.5s_var(--ease-apple)]">
         <div className="container-app pt-6 md:pt-10">
-          <Breadcrumbs items={[{ label: "Blog", to: "/blog" }, { label: article.category }, { label: article.title }]} />
+          <Breadcrumbs
+            items={[
+              { label: "Blog", to: "/blog" },
+              { label: article.category },
+              { label: article.title },
+            ]}
+          />
         </div>
 
         <article className="container-app mt-6 grid gap-10 pb-16 lg:grid-cols-[minmax(0,1fr)_240px]">
@@ -119,20 +148,40 @@ function ArticlePage() {
               <div className="mb-3 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-primary/80">
                 {article.category}
               </div>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">{article.title}</h1>
+              <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+                {article.title}
+              </h1>
               <p className="mt-4 text-base text-muted-foreground md:text-lg">{article.excerpt}</p>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
-                <Link to="/blog/author/$id" params={{ id: author.id }} className="inline-flex items-center gap-2 hover:text-foreground">
+                <Link
+                  to="/blog/author/$id"
+                  params={{ id: author.id }}
+                  className="inline-flex items-center gap-2 hover:text-foreground"
+                >
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                    {author.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}
+                    {author.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .slice(0, 2)
+                      .join("")}
                   </span>
                   <span className="font-medium text-foreground">{author.name}</span>
                 </Link>
-                <span className="inline-flex items-center gap-1"><Calendar className="h-3 w-3" /> {article.date}</span>
-                {article.updated && <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> Updated {article.updated}</span>}
-                <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> {article.readTime} read</span>
-                <span className="inline-flex items-center gap-1"><Eye className="h-3 w-3" /> {article.views.toLocaleString()}</span>
+                <span className="inline-flex items-center gap-1">
+                  <Calendar className="h-3 w-3" /> {article.date}
+                </span>
+                {article.updated && (
+                  <span className="inline-flex items-center gap-1">
+                    <Clock className="h-3 w-3" /> Updated {article.updated}
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-3 w-3" /> {article.readTime} read
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Eye className="h-3 w-3" /> {article.views.toLocaleString()}
+                </span>
               </div>
             </header>
 
@@ -144,12 +193,20 @@ function ArticlePage() {
 
             {/* Mobile TOC */}
             {toc.length > 0 && (
-              <details open={tocOpen} onToggle={(e) => setTocOpen((e.target as HTMLDetailsElement).open)} className="mt-8 rounded-2xl border border-border bg-card p-4 lg:hidden">
-                <summary className="cursor-pointer text-sm font-semibold">Table of contents</summary>
+              <details
+                open={tocOpen}
+                onToggle={(e) => setTocOpen((e.target as HTMLDetailsElement).open)}
+                className="mt-8 rounded-2xl border border-border bg-card p-4 lg:hidden"
+              >
+                <summary className="cursor-pointer text-sm font-semibold">
+                  Table of contents
+                </summary>
                 <ul className="mt-3 space-y-1.5 text-sm">
                   {toc.map((h) => (
                     <li key={h.id} className={cn(h.level === 3 && "pl-4")}>
-                      <a href={`#${h.id}`} className="text-muted-foreground hover:text-foreground">{h.text}</a>
+                      <a href={`#${h.id}`} className="text-muted-foreground hover:text-foreground">
+                        {h.text}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -165,7 +222,10 @@ function ArticlePage() {
             {/* Tags + actions */}
             <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-6">
               {article.tags.map((t: string) => (
-                <span key={t} className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+                <span
+                  key={t}
+                  className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground"
+                >
                   #{t}
                 </span>
               ))}
@@ -183,10 +243,15 @@ function ArticlePage() {
                 aria-pressed={liked}
                 className={cn(
                   "press inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all",
-                  liked ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-secondary",
+                  liked
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background hover:bg-secondary",
                 )}
               >
-                <ThumbsUp className={cn("h-3.5 w-3.5 transition-transform", liked && "scale-110")} /> {likes.toLocaleString()}
+                <ThumbsUp
+                  className={cn("h-3.5 w-3.5 transition-transform", liked && "scale-110")}
+                />{" "}
+                {likes.toLocaleString()}
               </button>
               <button
                 onClick={() => {
@@ -198,7 +263,9 @@ function ArticlePage() {
                 aria-pressed={bookmarked}
                 className={cn(
                   "press inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition-all",
-                  bookmarked ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-secondary",
+                  bookmarked
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-background hover:bg-secondary",
                 )}
               >
                 <Bookmark className={cn("h-3.5 w-3.5", bookmarked && "fill-current")} />
@@ -212,13 +279,23 @@ function ArticlePage() {
               <div className="mt-10 rounded-3xl border border-border bg-card p-6">
                 <div className="flex items-start gap-4">
                   <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-primary/10 text-base font-bold text-primary">
-                    {author.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}
+                    {author.name
+                      .split(" ")
+                      .map((n) => n[0])
+                      .slice(0, 2)
+                      .join("")}
                   </span>
                   <div className="min-w-0">
                     <p className="text-sm font-semibold">{author.name}</p>
-                    <p className="text-xs text-muted-foreground">{author.role} · {author.articles} articles</p>
+                    <p className="text-xs text-muted-foreground">
+                      {author.role} · {author.articles} articles
+                    </p>
                     <p className="mt-2 text-sm text-muted-foreground">{author.bio}</p>
-                    <Link to="/blog/author/$id" params={{ id: author.id }} className="mt-3 inline-flex text-xs font-semibold text-primary hover:underline">
+                    <Link
+                      to="/blog/author/$id"
+                      params={{ id: author.id }}
+                      className="mt-3 inline-flex text-xs font-semibold text-primary hover:underline"
+                    >
                       View author profile →
                     </Link>
                   </div>
@@ -229,14 +306,18 @@ function ArticlePage() {
             {/* Comments placeholder */}
             <div className="mt-10 rounded-3xl border border-dashed border-border p-6 text-center">
               <p className="text-sm font-medium">Comments coming soon</p>
-              <p className="mt-1 text-xs text-muted-foreground">Discussions will open once our community platform ships.</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Discussions will open once our community platform ships.
+              </p>
             </div>
           </div>
 
           {/* Sticky TOC (desktop) */}
           <aside className="hidden lg:block">
             <div className="sticky top-24">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">On this page</p>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                On this page
+              </p>
               <ul className="space-y-1.5 border-l border-border">
                 {toc.map((h) => (
                   <li key={h.id} className={cn(h.level === 3 && "pl-3")}>
@@ -260,7 +341,12 @@ function ArticlePage() {
 
         {/* Related / Latest / Popular */}
         <section className="container-app pb-20">
-          <ArticleGridSection title="Related articles" list={related} fallbackTitle="Latest instead" fallback={latest} />
+          <ArticleGridSection
+            title="Related articles"
+            list={related}
+            fallbackTitle="Latest instead"
+            fallback={latest}
+          />
           <ArticleGridSection title="Latest articles" list={latest} className="mt-14" />
           <ArticleGridSection title="Popular this month" list={popular} className="mt-14" />
         </section>
@@ -285,8 +371,8 @@ function ArticleGridSection({
   fallbackTitle?: string;
   className?: string;
 }) {
-  const items = list.length ? list : fallback ?? [];
-  const heading = list.length ? title : fallbackTitle ?? title;
+  const items = list.length ? list : (fallback ?? []);
+  const heading = list.length ? title : (fallbackTitle ?? title);
   if (!items.length) return null;
   return (
     <div className={className}>
@@ -300,12 +386,17 @@ function ArticleGridSection({
               className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card lift"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-brand-100 to-brand-400/40 dark:from-brand-800 dark:to-brand-900">
-                <div className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 group-hover:scale-105 dark:text-brand-100/30" style={{ transitionTimingFunction: "var(--ease-apple)" }}>
+                <div
+                  className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 group-hover:scale-105 dark:text-brand-100/30"
+                  style={{ transitionTimingFunction: "var(--ease-apple)" }}
+                >
                   <ImageIcon className="h-8 w-8" strokeWidth={1.5} />
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-4">
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-primary/80">{a.category}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-widest text-primary/80">
+                  {a.category}
+                </span>
                 <h3 className="mt-1 line-clamp-2 text-sm font-semibold leading-snug">{a.title}</h3>
                 <div className="mt-auto pt-3 text-[11px] text-muted-foreground">
                   {a.date} · {a.readTime}
@@ -322,23 +413,40 @@ function ArticleGridSection({
 function BlockRenderer({ block }: { block: ArticleBlock }) {
   switch (block.type) {
     case "h2":
-      return <h2 id={block.id} className="mt-10 scroll-mt-24 text-2xl font-semibold tracking-tight">{block.text}</h2>;
+      return (
+        <h2 id={block.id} className="mt-10 scroll-mt-24 text-2xl font-semibold tracking-tight">
+          {block.text}
+        </h2>
+      );
     case "h3":
-      return <h3 id={block.id} className="mt-8 scroll-mt-24 text-xl font-semibold tracking-tight">{block.text}</h3>;
+      return (
+        <h3 id={block.id} className="mt-8 scroll-mt-24 text-xl font-semibold tracking-tight">
+          {block.text}
+        </h3>
+      );
     case "p":
       return <p className="mt-4 text-base leading-relaxed text-foreground/90">{block.text}</p>;
     case "quote":
       return (
         <blockquote className="mt-6 rounded-2xl border-l-4 border-primary bg-secondary/60 p-5">
           <p className="text-base italic text-foreground">"{block.text}"</p>
-          {block.cite && <footer className="mt-2 text-xs text-muted-foreground">— {block.cite}</footer>}
+          {block.cite && (
+            <footer className="mt-2 text-xs text-muted-foreground">— {block.cite}</footer>
+          )}
         </blockquote>
       );
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
       return (
-        <Tag className={cn("mt-4 space-y-1.5 pl-6 text-base text-foreground/90", block.ordered ? "list-decimal" : "list-disc")}>
-          {block.items.map((it, i) => <li key={i}>{it}</li>)}
+        <Tag
+          className={cn(
+            "mt-4 space-y-1.5 pl-6 text-base text-foreground/90",
+            block.ordered ? "list-decimal" : "list-disc",
+          )}
+        >
+          {block.items.map((it, i) => (
+            <li key={i}>{it}</li>
+          ))}
         </Tag>
       );
     }
@@ -369,7 +477,11 @@ function BlockRenderer({ block }: { block: ArticleBlock }) {
               <ImageIcon className="h-10 w-10" strokeWidth={1.4} />
             </div>
           </div>
-          {block.caption && <figcaption className="mt-2 text-center text-xs text-muted-foreground">{block.caption}</figcaption>}
+          {block.caption && (
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+              {block.caption}
+            </figcaption>
+          )}
         </figure>
       );
     case "table":
@@ -377,12 +489,22 @@ function BlockRenderer({ block }: { block: ArticleBlock }) {
         <div className="mt-6 overflow-x-auto rounded-2xl border border-border">
           <table className="w-full text-sm">
             <thead className="bg-secondary/50 text-left text-xs uppercase tracking-widest text-muted-foreground">
-              <tr>{block.head.map((h, i) => <th key={i} className="px-4 py-2.5 font-semibold">{h}</th>)}</tr>
+              <tr>
+                {block.head.map((h, i) => (
+                  <th key={i} className="px-4 py-2.5 font-semibold">
+                    {h}
+                  </th>
+                ))}
+              </tr>
             </thead>
             <tbody>
               {block.rows.map((row, r) => (
                 <tr key={r} className="border-t border-border">
-                  {row.map((c, i) => <td key={i} className="px-4 py-2.5">{c}</td>)}
+                  {row.map((c, i) => (
+                    <td key={i} className="px-4 py-2.5">
+                      {c}
+                    </td>
+                  ))}
                 </tr>
               ))}
             </tbody>

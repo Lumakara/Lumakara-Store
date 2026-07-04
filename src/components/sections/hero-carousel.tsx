@@ -12,9 +12,7 @@ function BannerCountdown({ iso }: { iso: string }) {
   if (!c) return null;
   return (
     <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-background/15 px-3 py-1.5 font-mono text-sm text-white backdrop-blur">
-      <span className="text-[10px] font-medium uppercase tracking-widest opacity-80">
-        Ends in
-      </span>
+      <span className="text-[10px] font-medium uppercase tracking-widest opacity-80">Ends in</span>
       <span className="font-semibold tabular-nums">
         {pad(c.hours + c.days * 24)}:{pad(c.minutes)}:{pad(c.seconds)}
       </span>
@@ -23,10 +21,9 @@ function BannerCountdown({ iso }: { iso: string }) {
 }
 
 export function HeroCarousel() {
-  const [ref, api] = useEmblaCarousel(
-    { loop: true, align: "start", duration: 30 },
-    [Autoplay({ delay: 6000, stopOnInteraction: false })],
-  );
+  const [ref, api] = useEmblaCarousel({ loop: true, align: "start", duration: 30 }, [
+    Autoplay({ delay: 6000, stopOnInteraction: false }),
+  ]);
   const [selected, setSelected] = useState(0);
   const [progress, setProgress] = useState(0);
 

@@ -33,7 +33,11 @@ function LicensesPage() {
       </header>
 
       {licenses.length === 0 ? (
-        <EmptyState icon={Key} title="No licenses yet" description="Your product licenses will show up here." />
+        <EmptyState
+          icon={Key}
+          title="No licenses yet"
+          description="Your product licenses will show up here."
+        />
       ) : (
         <div className="grid gap-4 lg:grid-cols-2">
           {licenses.map((l) => {
@@ -48,7 +52,13 @@ function LicensesPage() {
                     <p className="text-xs text-muted-foreground">{l.plan}</p>
                   </div>
                   <Badge
-                    variant={l.status === "active" ? "default" : l.status === "expired" ? "destructive" : "secondary"}
+                    variant={
+                      l.status === "active"
+                        ? "default"
+                        : l.status === "expired"
+                          ? "destructive"
+                          : "secondary"
+                    }
                     className="capitalize"
                   >
                     {l.status}
@@ -56,14 +66,21 @@ function LicensesPage() {
                 </div>
 
                 <div className="mt-3 rounded-lg border bg-muted/40 p-3">
-                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground">License key</p>
+                  <p className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                    License key
+                  </p>
                   <div className="mt-1 flex items-center gap-2">
-                    <code className="min-w-0 flex-1 truncate font-mono text-sm font-semibold">{l.key}</code>
+                    <code className="min-w-0 flex-1 truncate font-mono text-sm font-semibold">
+                      {l.key}
+                    </code>
                     <Button
                       size="sm"
                       variant="outline"
                       onClick={() => copy(l.id, l.key)}
-                      className={cn("h-8 gap-1", copied === l.id && "border-emerald-500 text-emerald-600")}
+                      className={cn(
+                        "h-8 gap-1",
+                        copied === l.id && "border-emerald-500 text-emerald-600",
+                      )}
                     >
                       <Copy className="h-3.5 w-3.5" /> {copied === l.id ? "Copied" : "Copy"}
                     </Button>

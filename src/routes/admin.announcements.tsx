@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Announcements',
-  description: 'Platform announcements, maintenance notices, and alerts.',
-  primaryAction: 'New announcement',
+  title: "Announcements",
+  description: "Platform announcements, maintenance notices, and alerts.",
+  primaryAction: "New announcement",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/announcements')({
+export const Route = createFileRoute("/admin/announcements")({
   component: Component,
 });

@@ -30,9 +30,7 @@ export function CategoriesSection() {
           <div className="mb-2 text-xs font-medium uppercase tracking-widest text-primary/80">
             Browse
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Explore categories
-          </h2>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Explore categories</h2>
         </div>
       </div>
 
@@ -62,12 +60,8 @@ export function CategoriesSection() {
                   <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
                 </div>
                 <h3 className="mt-4 text-sm font-semibold">{c.title}</h3>
-                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
-                  {c.description}
-                </p>
-                <div className="mt-3 text-[11px] font-medium text-primary">
-                  {c.count} items
-                </div>
+                <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{c.description}</p>
+                <div className="mt-3 text-[11px] font-medium text-primary">{c.count} items</div>
               </Link>
             </Reveal>
           );

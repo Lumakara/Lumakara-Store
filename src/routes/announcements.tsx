@@ -8,7 +8,10 @@ export const Route = createFileRoute("/announcements")({
   head: () => ({
     meta: [
       { title: "Announcements — Lumakara Store" },
-      { name: "description", content: "Platform updates, product news, and important notices from Lumakara Store." },
+      {
+        name: "description",
+        content: "Platform updates, product news, and important notices from Lumakara Store.",
+      },
       { property: "og:title", content: "Lumakara Announcements" },
       { property: "og:description", content: "Platform updates and notices." },
     ],
@@ -45,7 +48,9 @@ function AnnouncementsPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-sm font-semibold">{a.title}</p>
-                      <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-secondary-foreground">{a.type}</span>
+                      <span className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-secondary-foreground">
+                        {a.type}
+                      </span>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">{a.date}</p>
                     <p className="mt-2 text-sm text-muted-foreground">{a.summary}</p>

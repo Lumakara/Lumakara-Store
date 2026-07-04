@@ -23,7 +23,10 @@ export const Route = createFileRoute("/dashboard/notifications")({
   component: NotificationsPage,
 });
 
-const CATEGORY_ICON: Record<Notification["category"], React.ComponentType<{ className?: string }>> = {
+const CATEGORY_ICON: Record<
+  Notification["category"],
+  React.ComponentType<{ className?: string }>
+> = {
   orders: ShoppingBag,
   payments: CreditCard,
   services: Wrench,
@@ -33,7 +36,16 @@ const CATEGORY_ICON: Record<Notification["category"], React.ComponentType<{ clas
   system: Zap,
 };
 
-const CATEGORIES: (Notification["category"] | "all")[] = ["all", "orders", "payments", "services", "products", "promotions", "security", "system"];
+const CATEGORIES: (Notification["category"] | "all")[] = [
+  "all",
+  "orders",
+  "payments",
+  "services",
+  "products",
+  "promotions",
+  "security",
+  "system",
+];
 
 function bucketOf(iso: string): "today" | "yesterday" | "week" | "earlier" {
   const now = Date.now();
@@ -56,7 +68,10 @@ function NotificationsPage() {
   const [items, setItems] = useState<Notification[]>(seed);
   const [cat, setCat] = useState<(typeof CATEGORIES)[number]>("all");
 
-  const filtered = useMemo(() => (cat === "all" ? items : items.filter((n) => n.category === cat)), [items, cat]);
+  const filtered = useMemo(
+    () => (cat === "all" ? items : items.filter((n) => n.category === cat)),
+    [items, cat],
+  );
 
   const grouped = useMemo(() => {
     const map = new Map<string, Notification[]>();
@@ -66,14 +81,17 @@ function NotificationsPage() {
       arr.push(n);
       map.set(b, arr);
     }
-    return ["today", "yesterday", "week", "earlier"].map((k) => [k, map.get(k) ?? []] as const).filter(([, v]) => v.length > 0);
+    return ["today", "yesterday", "week", "earlier"]
+      .map((k) => [k, map.get(k) ?? []] as const)
+      .filter(([, v]) => v.length > 0);
   }, [filtered]);
 
   const markAllRead = () => {
     setItems((prev) => prev.map((n) => ({ ...n, read: true })));
     toast.success("All notifications marked as read");
   };
-  const markRead = (id: string) => setItems((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
+  const markRead = (id: string) =>
+    setItems((prev) => prev.map((n) => (n.id === id ? { ...n, read: true } : n)));
   const unread = items.filter((n) => !n.read).length;
 
   return (
@@ -96,7 +114,9 @@ function NotificationsPage() {
             onClick={() => setCat(c)}
             className={cn(
               "press whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium capitalize transition-colors",
-              cat === c ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted",
+              cat === c
+                ? "border-primary bg-primary text-primary-foreground"
+                : "bg-background hover:bg-muted",
             )}
           >
             {c}
@@ -105,7 +125,11 @@ function NotificationsPage() {
       </div>
 
       {filtered.length === 0 ? (
-        <EmptyState icon={Bell} title="All caught up" description="No notifications in this category." />
+        <EmptyState
+          icon={Bell}
+          title="All caught up"
+          description="No notifications in this category."
+        />
       ) : (
         <div className="space-y-6">
           {grouped.map(([bucket, list]) => (
@@ -128,7 +152,9 @@ function NotificationsPage() {
                         <div
                           className={cn(
                             "grid h-9 w-9 shrink-0 place-items-center rounded-lg",
-                            !n.read ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground",
+                            !n.read
+                              ? "bg-primary/10 text-primary"
+                              : "bg-muted text-muted-foreground",
                           )}
                         >
                           <Icon className="h-4 w-4" />
@@ -136,7 +162,9 @@ function NotificationsPage() {
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2">
                             <p className="line-clamp-1 text-sm font-medium">{n.title}</p>
-                            {!n.read && <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />}
+                            {!n.read && (
+                              <span className="h-2 w-2 shrink-0 rounded-full bg-primary" />
+                            )}
                           </div>
                           <p className="line-clamp-2 text-xs text-muted-foreground">{n.body}</p>
                           <p className="mt-0.5 text-[11px] text-muted-foreground">

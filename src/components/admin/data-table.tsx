@@ -1,5 +1,13 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { Search, ArrowUpDown, ChevronLeft, ChevronRight, Download, Filter, Inbox } from "lucide-react";
+import {
+  Search,
+  ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  Filter,
+  Inbox,
+} from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -40,7 +48,13 @@ export function DataTable<T extends { id: string }>({
     let out = rows;
     if (q.trim()) {
       const s = q.toLowerCase();
-      out = out.filter((r) => Object.values(r).some((v) => String(v ?? "").toLowerCase().includes(s)));
+      out = out.filter((r) =>
+        Object.values(r).some((v) =>
+          String(v ?? "")
+            .toLowerCase()
+            .includes(s),
+        ),
+      );
     }
     if (sort) {
       out = [...out].sort((a, b) => {
@@ -77,7 +91,10 @@ export function DataTable<T extends { id: string }>({
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={q}
-                onChange={(e) => { setQ(e.target.value); setPage(0); }}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                  setPage(0);
+                }}
                 placeholder="Search…"
                 className="h-9 pl-8 text-sm"
               />
@@ -98,7 +115,7 @@ export function DataTable<T extends { id: string }>({
         </div>
       )}
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-sm">
+        <table className="w-full min-w-[0] text-sm">
           <thead className="border-b bg-muted/40 text-left">
             <tr>
               {bulkActions && (
@@ -113,8 +130,12 @@ export function DataTable<T extends { id: string }>({
               {columns.map((c) => (
                 <th
                   key={String(c.key)}
-                  className={cn("px-3 py-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground", c.className,
-                    c.align === "right" && "text-right", c.align === "center" && "text-center")}
+                  className={cn(
+                    "px-3 py-2 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground",
+                    c.className,
+                    c.align === "right" && "text-right",
+                    c.align === "center" && "text-center",
+                  )}
                 >
                   {c.sortable ? (
                     <button
@@ -130,7 +151,9 @@ export function DataTable<T extends { id: string }>({
                       {c.header}
                       <ArrowUpDown className="h-3 w-3" />
                     </button>
-                  ) : c.header}
+                  ) : (
+                    c.header
+                  )}
                 </th>
               ))}
             </tr>
@@ -140,13 +163,20 @@ export function DataTable<T extends { id: string }>({
               <tr>
                 <td colSpan={columns.length + (bulkActions ? 1 : 0)}>
                   <div className="p-6">
-                    <EmptyState icon={Inbox} title={emptyLabel} description="Try adjusting filters or search terms." />
+                    <EmptyState
+                      icon={Inbox}
+                      title={emptyLabel}
+                      description="Try adjusting filters or search terms."
+                    />
                   </div>
                 </td>
               </tr>
             ) : (
               pageRows.map((row) => (
-                <tr key={row.id} className="border-b transition-colors last:border-0 hover:bg-muted/30">
+                <tr
+                  key={row.id}
+                  className="border-b transition-colors last:border-0 hover:bg-muted/30"
+                >
                   {bulkActions && (
                     <td className="px-3 py-2">
                       <Checkbox
@@ -159,11 +189,16 @@ export function DataTable<T extends { id: string }>({
                   {columns.map((c) => (
                     <td
                       key={String(c.key)}
-                      className={cn("px-3 py-2 align-middle",
-                        c.align === "right" && "text-right", c.align === "center" && "text-center",
-                        c.className)}
+                      className={cn(
+                        "px-3 py-2 align-middle",
+                        c.align === "right" && "text-right",
+                        c.align === "center" && "text-center",
+                        c.className,
+                      )}
                     >
-                      {c.render ? c.render(row) : String((row as Record<string, unknown>)[c.key as string] ?? "")}
+                      {c.render
+                        ? c.render(row)
+                        : String((row as Record<string, unknown>)[c.key as string] ?? "")}
                     </td>
                   ))}
                 </tr>
@@ -175,14 +210,29 @@ export function DataTable<T extends { id: string }>({
       {filtered.length > pageSize && (
         <div className="flex items-center justify-between gap-2 border-t px-3 py-2 text-xs text-muted-foreground">
           <span>
-            Showing {page * pageSize + 1}–{Math.min((page + 1) * pageSize, filtered.length)} of {filtered.length}
+            Showing {page * pageSize + 1}–{Math.min((page + 1) * pageSize, filtered.length)} of{" "}
+            {filtered.length}
           </span>
           <div className="flex items-center gap-1">
-            <Button variant="ghost" size="icon" disabled={page === 0} onClick={() => setPage((p) => p - 1)} aria-label="Previous">
+            <Button
+              variant="ghost"
+              size="icon"
+              disabled={page === 0}
+              onClick={() => setPage((p) => p - 1)}
+              aria-label="Previous"
+            >
               <ChevronLeft className="h-4 w-4" />
             </Button>
-            <span className="tabular-nums">{page + 1} / {pages}</span>
-            <Button variant="ghost" size="icon" disabled={page + 1 >= pages} onClick={() => setPage((p) => p + 1)} aria-label="Next">
+            <span className="tabular-nums">
+              {page + 1} / {pages}
+            </span>
+            <Button
+              variant="ghost"
+              size="icon"
+              disabled={page + 1 >= pages}
+              onClick={() => setPage((p) => p + 1)}
+              aria-label="Next"
+            >
               <ChevronRight className="h-4 w-4" />
             </Button>
           </div>

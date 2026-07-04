@@ -26,9 +26,7 @@ export function VouchersSection() {
           <div className="mb-2 text-xs font-medium uppercase tracking-widest text-primary/80">
             Save more
           </div>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Vouchers & promos
-          </h2>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Vouchers & promos</h2>
         </div>
       </div>
 

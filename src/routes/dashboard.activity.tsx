@@ -33,7 +33,9 @@ function ActivityPage() {
       <Breadcrumbs items={[{ label: "Dashboard", to: "/dashboard" }, { label: "Activity" }]} />
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Activity Timeline</h1>
-        <p className="text-sm text-muted-foreground">A chronological view of your account events.</p>
+        <p className="text-sm text-muted-foreground">
+          A chronological view of your account events.
+        </p>
       </header>
 
       <Card className="p-6">

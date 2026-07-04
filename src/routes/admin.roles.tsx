@@ -16,7 +16,12 @@ function RolesPage() {
       <AdminPageHeader
         title="Roles & permissions"
         description="Configure staff roles and granular permission scopes."
-        actions={<Button size="sm" className="gap-1.5"><Plus className="h-3.5 w-3.5" />New role</Button>}
+        actions={
+          <Button size="sm" className="gap-1.5">
+            <Plus className="h-3.5 w-3.5" />
+            New role
+          </Button>
+        }
       />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {adminRoles.map((r) => (
@@ -35,8 +40,12 @@ function RolesPage() {
             </div>
             <p className="mt-3 text-sm text-muted-foreground">{r.description}</p>
             <div className="mt-4 flex gap-2">
-              <Button variant="outline" size="sm" className="flex-1">Edit</Button>
-              <Button variant="outline" size="sm" className="flex-1">Members</Button>
+              <Button variant="outline" size="sm" className="flex-1">
+                Edit
+              </Button>
+              <Button variant="outline" size="sm" className="flex-1">
+                Members
+              </Button>
             </div>
           </Card>
         ))}

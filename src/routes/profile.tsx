@@ -344,11 +344,21 @@ function OverviewSection({
 }) {
   const stats = [
     { label: "Orders", value: 12, icon: ShoppingBag, tone: "text-primary bg-primary/10" },
-    { label: "Purchases", value: "Rp 2.4M", icon: Gift, tone: "text-emerald-600 bg-emerald-500/10" },
+    {
+      label: "Purchases",
+      value: "Rp 2.4M",
+      icon: Gift,
+      tone: "text-emerald-600 bg-emerald-500/10",
+    },
     { label: "Wishlist", value: 8, icon: Heart, tone: "text-destructive bg-destructive/10" },
     { label: "Reward points", value: 1240, icon: Sparkles, tone: "text-warning bg-warning/10" },
     { label: "Active licenses", value: 5, icon: Package, tone: "text-primary bg-primary/10" },
-    { label: "Active services", value: 2, icon: Wrench, tone: "text-brand-700 bg-brand-100 dark:text-brand-100 dark:bg-brand-800/50" },
+    {
+      label: "Active services",
+      value: 2,
+      icon: Wrench,
+      tone: "text-brand-700 bg-brand-100 dark:text-brand-100 dark:bg-brand-800/50",
+    },
   ];
   return (
     <div className="space-y-6">
@@ -476,7 +486,9 @@ function CompletionCard({
             <span
               className={cn(
                 "grid h-4 w-4 place-items-center rounded-full",
-                m.done ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-secondary text-muted-foreground",
+                m.done
+                  ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                  : "bg-secondary text-muted-foreground",
               )}
             >
               {m.done ? <Check className="h-3 w-3" /> : <X className="h-3 w-3 opacity-40" />}
@@ -493,7 +505,10 @@ function CompletionCard({
 function PersonalSection({ user }: { user: User }) {
   return (
     <div className="space-y-4">
-      <SectionHeader title="Personal information" subtitle="Keep your details accurate and up to date." />
+      <SectionHeader
+        title="Personal information"
+        subtitle="Keep your details accurate and up to date."
+      />
 
       <EditableCard
         label="Full name"
@@ -513,9 +528,7 @@ function PersonalSection({ user }: { user: User }) {
         value={user.email}
         icon={Mail}
         onSave={(v) => updateProfile({ email: v })}
-        validate={(v) =>
-          /^\S+@\S+\.\S+$/.test(v) ? undefined : "Enter a valid email"
-        }
+        validate={(v) => (/^\S+@\S+\.\S+$/.test(v) ? undefined : "Enter a valid email")}
       />
       <EditableCard
         label="Phone number"
@@ -819,7 +832,10 @@ function SecuritySection({ user }: { user: User }) {
           </Button>
         </div>
         {changing && (
-          <form onSubmit={submit} className="mt-4 space-y-3 animate-[fade-in_0.2s_var(--ease-apple)]">
+          <form
+            onSubmit={submit}
+            className="mt-4 space-y-3 animate-[fade-in_0.2s_var(--ease-apple)]"
+          >
             <PasswordInput
               label="Current password"
               value={current}
@@ -877,7 +893,12 @@ function SecuritySection({ user }: { user: User }) {
         </div>
         <div className="space-y-2">
           {[
-            { device: "MacBook Pro · Chrome", where: "Jakarta, ID", when: "Active now", current: true },
+            {
+              device: "MacBook Pro · Chrome",
+              where: "Jakarta, ID",
+              when: "Active now",
+              current: true,
+            },
             { device: "iPhone 15 · Safari", where: "Jakarta, ID", when: "2 hours ago" },
           ].map((s) => (
             <div
@@ -926,7 +947,10 @@ function SecuritySection({ user }: { user: User }) {
             { label: "Password not changed", meta: "42 days ago" },
             { label: "New device authorized", meta: "iPhone 15 · 2 hours ago" },
           ].map((r) => (
-            <li key={r.label} className="flex items-center justify-between rounded-xl bg-muted/40 p-3">
+            <li
+              key={r.label}
+              className="flex items-center justify-between rounded-xl bg-muted/40 p-3"
+            >
               <span className="font-medium">{r.label}</span>
               <span className="text-xs text-muted-foreground">{r.meta}</span>
             </li>
@@ -942,17 +966,18 @@ function NotificationsSection({ user }: { user: User }) {
   const items: { key: keyof User["notifications"]; label: string; hint: string }[] = [
     { key: "email", label: "Email notifications", hint: "Receive important account emails." },
     { key: "promotions", label: "Promotions", hint: "Deals, vouchers, and flash sales." },
-    { key: "orderUpdates", label: "Order updates", hint: "Delivery, license, and receipt updates." },
+    {
+      key: "orderUpdates",
+      label: "Order updates",
+      hint: "Delivery, license, and receipt updates.",
+    },
     { key: "newsletter", label: "Newsletter", hint: "Weekly digest — no spam." },
     { key: "blogUpdates", label: "Blog updates", hint: "New posts and long-form articles." },
     { key: "securityAlerts", label: "Security alerts", hint: "Sign-ins, changes, and warnings." },
   ];
   return (
     <div className="space-y-4">
-      <SectionHeader
-        title="Notification preferences"
-        subtitle="Choose what lands in your inbox."
-      />
+      <SectionHeader title="Notification preferences" subtitle="Choose what lands in your inbox." />
       {items.map((i) => (
         <ToggleCard
           key={i.key}
@@ -977,14 +1002,20 @@ function PreferencesSection({ user }: { user: User }) {
 
   const applySystem = () => {
     setSystemMode(true);
-    const sys = typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    const sys =
+      typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     setTheme(sys);
     toast.success("Following system theme");
   };
 
   return (
     <div className="space-y-4">
-      <SectionHeader title="Preferences" subtitle="Customize how Lumakara looks and speaks to you." />
+      <SectionHeader
+        title="Preferences"
+        subtitle="Customize how Lumakara looks and speaks to you."
+      />
 
       <div className="rounded-2xl border border-border bg-card p-4">
         <div className="mb-3 flex items-center gap-3">
@@ -999,12 +1030,7 @@ function PreferencesSection({ user }: { user: User }) {
           </div>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          <ThemeOption
-            active={systemMode}
-            onClick={applySystem}
-            icon={Monitor}
-            label="System"
-          />
+          <ThemeOption active={systemMode} onClick={applySystem} icon={Monitor} label="System" />
           <ThemeOption
             active={!systemMode && theme === "light"}
             onClick={() => {
@@ -1098,8 +1124,16 @@ function ThemeOption({
 function PrivacySection({ user }: { user: User }) {
   const items: { key: keyof User["privacy"]; label: string; hint: string }[] = [
     { key: "publicProfile", label: "Public profile", hint: "Allow others to view your profile." },
-    { key: "marketing", label: "Marketing preferences", hint: "Personalized offers and campaigns." },
-    { key: "personalized", label: "Personalized recommendations", hint: "Tailored product suggestions." },
+    {
+      key: "marketing",
+      label: "Marketing preferences",
+      hint: "Personalized offers and campaigns.",
+    },
+    {
+      key: "personalized",
+      label: "Personalized recommendations",
+      hint: "Tailored product suggestions.",
+    },
     { key: "analytics", label: "Analytics", hint: "Anonymous usage data to improve the product." },
   ];
   return (
@@ -1129,10 +1163,7 @@ function PrivacySection({ user }: { user: User }) {
 function ConnectionsSection({ user }: { user: User }) {
   return (
     <div className="space-y-4">
-      <SectionHeader
-        title="Connected accounts"
-        subtitle="Sign in faster and sync your identity."
-      />
+      <SectionHeader title="Connected accounts" subtitle="Sign in faster and sync your identity." />
 
       <ConnectionRow
         title="Google"
@@ -1327,7 +1358,8 @@ function DangerSection() {
               Permanently delete account
             </DialogTitle>
             <DialogDescription>
-              This action is irreversible. Type <span className="font-mono font-semibold text-foreground">DELETE</span> to confirm.
+              This action is irreversible. Type{" "}
+              <span className="font-mono font-semibold text-foreground">DELETE</span> to confirm.
             </DialogDescription>
           </DialogHeader>
           <input

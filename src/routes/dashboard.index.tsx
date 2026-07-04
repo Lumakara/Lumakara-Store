@@ -21,7 +21,13 @@ import { Progress } from "@/components/ui/progress";
 import { Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-store";
-import { dashboardStats, dashOrders, activityFeed, notifications, serviceProjects } from "@/lib/dashboard-data";
+import {
+  dashboardStats,
+  dashOrders,
+  activityFeed,
+  notifications,
+  serviceProjects,
+} from "@/lib/dashboard-data";
 import { formatRupiah } from "@/lib/home-data";
 
 export const Route = createFileRoute("/dashboard/")({
@@ -31,7 +37,12 @@ export const Route = createFileRoute("/dashboard/")({
 const STATS = [
   { label: "Total Orders", value: dashboardStats.totalOrders, icon: ShoppingBag, tone: "brand" },
   { label: "Active Services", value: dashboardStats.activeServices, icon: Wrench, tone: "brand" },
-  { label: "Products Owned", value: dashboardStats.purchasedProducts, icon: Package, tone: "brand" },
+  {
+    label: "Products Owned",
+    value: dashboardStats.purchasedProducts,
+    icon: Package,
+    tone: "brand",
+  },
   { label: "Reward Points", value: dashboardStats.rewardPoints, icon: Sparkles, tone: "accent" },
   { label: "Wishlist", value: dashboardStats.wishlistItems, icon: Heart, tone: "brand" },
   { label: "Active Licenses", value: dashboardStats.activeLicenses, icon: Key, tone: "brand" },
@@ -70,10 +81,18 @@ function DashboardHome() {
             </div>
           </div>
           <div className="flex gap-2">
-            <Button asChild variant="secondary" className="h-9 bg-brand-100 text-brand-900 hover:bg-brand-100/90">
+            <Button
+              asChild
+              variant="secondary"
+              className="h-9 bg-brand-100 text-brand-900 hover:bg-brand-100/90"
+            >
               <Link to="/products">Browse store</Link>
             </Button>
-            <Button asChild variant="outline" className="h-9 border-brand-100/30 bg-transparent text-brand-50 hover:bg-brand-100/10">
+            <Button
+              asChild
+              variant="outline"
+              className="h-9 border-brand-100/30 bg-transparent text-brand-50 hover:bg-brand-100/10"
+            >
               <Link to="/dashboard/orders">My orders</Link>
             </Button>
           </div>
@@ -122,12 +141,20 @@ function DashboardHome() {
             {dashOrders.slice(0, 4).map((o) => (
               <li key={o.id} className="flex items-center gap-3 px-5 py-3">
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-muted">
-                  {o.kind === "service" ? <Wrench className="h-4 w-4" /> : <Package className="h-4 w-4" />}
+                  {o.kind === "service" ? (
+                    <Wrench className="h-4 w-4" />
+                  ) : (
+                    <Package className="h-4 w-4" />
+                  )}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-1 text-sm font-medium">{o.items[0].title}{o.items.length > 1 && ` + ${o.items.length - 1} more`}</p>
+                  <p className="line-clamp-1 text-sm font-medium">
+                    {o.items[0].title}
+                    {o.items.length > 1 && ` + ${o.items.length - 1} more`}
+                  </p>
                   <p className="text-xs text-muted-foreground">
-                    <span className="font-mono">{o.invoiceNo}</span> · {new Date(o.createdAt).toLocaleDateString()}
+                    <span className="font-mono">{o.invoiceNo}</span> ·{" "}
+                    {new Date(o.createdAt).toLocaleDateString()}
                   </p>
                 </div>
                 <div className="text-right">
@@ -152,7 +179,12 @@ function DashboardHome() {
           <ul className="divide-y">
             {notifications.slice(0, 4).map((n) => (
               <li key={n.id} className="flex gap-3 px-5 py-3">
-                <span className={cn("mt-1 h-2 w-2 shrink-0 rounded-full", n.read ? "bg-muted-foreground/30" : "bg-primary")} />
+                <span
+                  className={cn(
+                    "mt-1 h-2 w-2 shrink-0 rounded-full",
+                    n.read ? "bg-muted-foreground/30" : "bg-primary",
+                  )}
+                />
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-1 text-sm font-medium">{n.title}</p>
                   <p className="line-clamp-2 text-xs text-muted-foreground">{n.body}</p>
@@ -184,7 +216,9 @@ function DashboardHome() {
                       {s.assignee} · ETA {new Date(s.eta).toLocaleDateString()}
                     </p>
                   </div>
-                  <Badge variant="secondary" className="capitalize">{s.status}</Badge>
+                  <Badge variant="secondary" className="capitalize">
+                    {s.status}
+                  </Badge>
                 </div>
                 <Progress value={s.progress} className="h-1.5" />
                 <p className="mt-1 text-xs text-muted-foreground">{s.progress}% complete</p>
@@ -210,7 +244,12 @@ function DashboardHome() {
                 <span className="absolute -left-5 flex h-3 w-3 items-center justify-center rounded-full border-2 border-background bg-primary" />
                 <p className="text-xs font-medium">{a.label}</p>
                 <p className="text-xs text-muted-foreground">
-                  {new Date(a.at).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                  {new Date(a.at).toLocaleString(undefined, {
+                    month: "short",
+                    day: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
                 </p>
               </li>
             ))}
@@ -251,7 +290,12 @@ export function StatusPill({ status }: { status: string }) {
     created: "bg-muted text-muted-foreground",
   };
   return (
-    <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize", tone[status] ?? "bg-muted text-muted-foreground")}>
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize",
+        tone[status] ?? "bg-muted text-muted-foreground",
+      )}
+    >
       {status}
     </span>
   );

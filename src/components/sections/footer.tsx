@@ -64,7 +64,9 @@ export function AppFooter() {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground text-sm font-bold">L</span>
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground text-sm font-bold">
+                L
+              </span>
               <span className="text-sm font-semibold tracking-tight">Lumakara Store</span>
             </div>
             <p className="mt-3 max-w-xs text-sm text-muted-foreground">
@@ -80,9 +82,14 @@ export function AppFooter() {
                     onClick={() => setLang(l)}
                     className={cn(
                       "rounded-full px-2.5 py-1 text-xs font-semibold transition-all",
-                      lang === l ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+                      lang === l
+                        ? "bg-primary text-primary-foreground shadow-sm"
+                        : "text-muted-foreground hover:text-foreground",
                     )}
-                    style={{ transitionTimingFunction: "var(--ease-apple)", transitionDuration: "200ms" }}
+                    style={{
+                      transitionTimingFunction: "var(--ease-apple)",
+                      transitionDuration: "200ms",
+                    }}
                   >
                     {l}
                   </button>
@@ -90,7 +97,12 @@ export function AppFooter() {
               </div>
               <div className="flex items-center gap-1">
                 {socials.map(({ Icon, label }) => (
-                  <a key={label} href="#" aria-label={label} className="press grid h-9 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground">
+                  <a
+                    key={label}
+                    href="#"
+                    aria-label={label}
+                    className="press grid h-9 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+                  >
                     <Icon className="h-4 w-4" />
                   </a>
                 ))}
@@ -101,11 +113,16 @@ export function AppFooter() {
           <nav className="grid grid-cols-2 gap-6 sm:grid-cols-4">
             {columns.map((col) => (
               <div key={col.title}>
-                <p className="text-xs font-semibold uppercase tracking-widest text-foreground">{col.title}</p>
+                <p className="text-xs font-semibold uppercase tracking-widest text-foreground">
+                  {col.title}
+                </p>
                 <ul className="mt-3 space-y-2 text-sm">
                   {col.links.map((l) => (
                     <li key={l.label}>
-                      <Link to={l.to} className="text-muted-foreground transition-colors hover:text-foreground">
+                      <Link
+                        to={l.to}
+                        className="text-muted-foreground transition-colors hover:text-foreground"
+                      >
                         {l.label}
                       </Link>
                     </li>
@@ -120,7 +137,9 @@ export function AppFooter() {
           <div>© {new Date().getFullYear()} Lumakara Store. Crafted with care.</div>
           <nav className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {legal.map((l) => (
-              <a key={l.label} href={l.href} className="transition-colors hover:text-foreground">{l.label}</a>
+              <a key={l.label} href={l.href} className="transition-colors hover:text-foreground">
+                {l.label}
+              </a>
             ))}
           </nav>
         </div>

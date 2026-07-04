@@ -62,9 +62,7 @@ export function renderAsync<T>(
   if (state.status === "loading" || state.status === "idle") return ui.loading;
   if (state.status === "error") return ui.error(state.error ?? "Unknown error", retry);
   const data = state.data as T;
-  const isEmpty =
-    ui.isEmpty?.(data) ??
-    (Array.isArray(data) ? data.length === 0 : data == null);
+  const isEmpty = ui.isEmpty?.(data) ?? (Array.isArray(data) ? data.length === 0 : data == null);
   if (isEmpty) return ui.empty;
   return ui.success(data);
 }

@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Notifications',
-  description: 'In-app, promotional, and system notifications with targeting.',
-  primaryAction: 'New notification',
+  title: "Notifications",
+  description: "In-app, promotional, and system notifications with targeting.",
+  primaryAction: "New notification",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/notifications')({
+export const Route = createFileRoute("/admin/notifications")({
   component: Component,
 });

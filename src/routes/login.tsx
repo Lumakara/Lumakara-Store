@@ -131,10 +131,7 @@ function LoginPage() {
             </span>
             <span className="text-muted-foreground">Remember me</span>
           </label>
-          <Link
-            to="/forgot-password"
-            className="text-sm font-medium text-primary hover:underline"
-          >
+          <Link to="/forgot-password" className="text-sm font-medium text-primary hover:underline">
             Forgot password?
           </Link>
         </div>

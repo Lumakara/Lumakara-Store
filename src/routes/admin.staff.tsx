@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Staff',
-  description: 'Administrator accounts, department, and status.',
-  primaryAction: 'Invite staff',
+  title: "Staff",
+  description: "Administrator accounts, department, and status.",
+  primaryAction: "Invite staff",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/staff')({
+export const Route = createFileRoute("/admin/staff")({
   component: Component,
 });

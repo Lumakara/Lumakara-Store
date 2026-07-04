@@ -27,10 +27,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
   return (
     <div
       key={k}
-      className={cn(
-        "min-h-dvh",
-        reduced ? "" : "animate-[fade-up_0.25s_var(--ease-out-expo)]",
-      )}
+      className={cn("min-h-dvh", reduced ? "" : "animate-[fade-up_0.25s_var(--ease-out-expo)]")}
     >
       {children}
     </div>

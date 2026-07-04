@@ -32,7 +32,6 @@ import { useRecentSearches, pushRecentSearch, useRecentlyViewed } from "@/lib/hi
 
 const trending = ["Bento templates", "AI agents", "Framer portfolio", "Landing page kit"];
 
-
 const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   Template: LayoutTemplate,
   "UI Kit": Palette,
@@ -67,7 +66,11 @@ export function SearchCommand({
     setTimeout(() => navigate({ to: to as never }), 60);
   };
 
-  const quickActions: { label: string; to: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  const quickActions: {
+    label: string;
+    to: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
     { label: "View cart", to: "/cart", icon: ShoppingBag },
     { label: "My wishlist", to: "/dashboard/wishlist", icon: Heart },
     { label: "My orders", to: "/dashboard/orders", icon: Package },
@@ -78,7 +81,6 @@ export function SearchCommand({
     { label: "Continue shopping", to: "/products", icon: ArrowRight },
   ];
 
-
   const allProducts = useMemo(() => [...featuredProducts, ...bestSellers], []);
   const results = useMemo(() => {
     if (!q.trim()) return { products: [], services: [] as typeof services };
@@ -87,15 +89,13 @@ export function SearchCommand({
       products: allProducts
         .filter(
           (p) =>
-            p.title.toLowerCase().includes(needle) ||
-            p.category.toLowerCase().includes(needle),
+            p.title.toLowerCase().includes(needle) || p.category.toLowerCase().includes(needle),
         )
         .slice(0, 5),
       services: services
         .filter(
           (s) =>
-            s.title.toLowerCase().includes(needle) ||
-            s.description.toLowerCase().includes(needle),
+            s.title.toLowerCase().includes(needle) || s.description.toLowerCase().includes(needle),
         )
         .slice(0, 4),
     };
@@ -182,7 +182,9 @@ export function SearchCommand({
             <CommandGroup heading="Browse categories">
               {["Templates", "UI Kits", "AI Tools", "Services"].map((c) => {
                 const Icon =
-                  c === "Services" ? Bot : categoryIcons[c === "Templates" ? "Template" : c] ?? Sparkles;
+                  c === "Services"
+                    ? Bot
+                    : (categoryIcons[c === "Templates" ? "Template" : c] ?? Sparkles);
                 const to = c === "Services" ? "/services" : "/products";
                 return (
                   <CommandItem key={c} onSelect={() => go(to)}>
@@ -196,7 +198,6 @@ export function SearchCommand({
           </>
         )}
 
-
         {q && results.products.length > 0 && (
           <CommandGroup heading="Products">
             {results.products.map((p) => {
@@ -206,9 +207,7 @@ export function SearchCommand({
                   <Icon className="h-4 w-4" />
                   <div className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate">{p.title}</span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      {p.category}
-                    </span>
+                    <span className="truncate text-xs text-muted-foreground">{p.category}</span>
                   </div>
                   <span className="ml-auto text-sm font-semibold text-primary">
                     {formatRupiah(p.price)}

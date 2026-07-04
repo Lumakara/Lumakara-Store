@@ -13,10 +13,26 @@ export const Route = createFileRoute("/dashboard/membership")({
 });
 
 const TIERS = [
-  { name: "Free", perks: ["Basic support", "Weekly picks", "Standard downloads"], color: "from-brand-300 to-brand-400" },
-  { name: "Plus", perks: ["Priority support", "Early product access", "10% loyalty rebate", "Exclusive vouchers"], color: "from-brand-500 to-brand-700" },
-  { name: "Pro", perks: ["Concierge support", "Beta releases", "20% loyalty rebate", "Free monthly template"], color: "from-brand-700 to-brand-800" },
-  { name: "Business", perks: ["Dedicated account manager", "Team licenses", "Custom invoicing", "Priority services"], color: "from-brand-800 to-brand-900" },
+  {
+    name: "Free",
+    perks: ["Basic support", "Weekly picks", "Standard downloads"],
+    color: "from-brand-300 to-brand-400",
+  },
+  {
+    name: "Plus",
+    perks: ["Priority support", "Early product access", "10% loyalty rebate", "Exclusive vouchers"],
+    color: "from-brand-500 to-brand-700",
+  },
+  {
+    name: "Pro",
+    perks: ["Concierge support", "Beta releases", "20% loyalty rebate", "Free monthly template"],
+    color: "from-brand-700 to-brand-800",
+  },
+  {
+    name: "Business",
+    perks: ["Dedicated account manager", "Team licenses", "Custom invoicing", "Priority services"],
+    color: "from-brand-800 to-brand-900",
+  },
 ];
 
 function MembershipPage() {
@@ -50,9 +66,7 @@ function MembershipPage() {
               <div className="mt-4 max-w-sm">
                 <div className="flex items-center justify-between text-xs text-brand-100/70">
                   <span>Progress to {nextTier.name}</span>
-                  <span className="tabular-nums">
-                    {Math.round((spend / nextTarget) * 100)}%
-                  </span>
+                  <span className="tabular-nums">{Math.round((spend / nextTarget) * 100)}%</span>
                 </div>
                 <div className="mt-1 h-1.5 rounded-full bg-brand-100/20">
                   <div
@@ -61,7 +75,8 @@ function MembershipPage() {
                   />
                 </div>
                 <p className="mt-1 text-[11px] text-brand-100/70">
-                  Rp {(nextTarget - spend).toLocaleString("id-ID")} more spend to reach {nextTier.name}
+                  Rp {(nextTarget - spend).toLocaleString("id-ID")} more spend to reach{" "}
+                  {nextTier.name}
                 </p>
               </div>
             )}
@@ -112,7 +127,11 @@ function MembershipPage() {
           {[
             { icon: Sparkles, t: "Loyalty rebate", d: "Earn points on every rupiah spent." },
             { icon: Zap, t: "Early access", d: "See new products before anyone else." },
-            { icon: ShieldCheck, t: "Priority support", d: "Skip the queue with faster responses." },
+            {
+              icon: ShieldCheck,
+              t: "Priority support",
+              d: "Skip the queue with faster responses.",
+            },
           ].map((b) => (
             <div key={b.t} className="rounded-lg border bg-muted/30 p-4">
               <b.icon className="h-4 w-4 text-primary" />

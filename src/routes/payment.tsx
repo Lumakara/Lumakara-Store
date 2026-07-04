@@ -30,10 +30,7 @@ import { formatRupiah } from "@/lib/home-data";
 
 export const Route = createFileRoute("/payment")({
   head: () => ({
-    meta: [
-      { title: "Complete Payment — Lumakara Store" },
-      { name: "robots", content: "noindex" },
-    ],
+    meta: [{ title: "Complete Payment — Lumakara Store" }, { name: "robots", content: "noindex" }],
   }),
   component: PaymentPage,
 });
@@ -56,7 +53,9 @@ function PaymentPage() {
         <AppHeader />
         <main className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 text-center">
           <h1 className="text-xl font-semibold">No active order</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Start a new checkout to generate a payment.</p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Start a new checkout to generate a payment.
+          </p>
           <Button asChild className="mt-6">
             <Link to="/products">Browse products</Link>
           </Button>
@@ -82,7 +81,9 @@ function PaymentPage() {
       clearCart();
       navigate({ to: "/order/success" });
     } else {
-      toast("Still waiting for payment", { description: "We'll auto-detect once you complete the QRIS scan." });
+      toast("Still waiting for payment", {
+        description: "We'll auto-detect once you complete the QRIS scan.",
+      });
     }
   };
 
@@ -96,7 +97,13 @@ function PaymentPage() {
     <div className="flex min-h-dvh flex-col bg-background pb-24">
       <AppHeader />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-6 lg:px-8">
-        <Breadcrumbs items={[{ label: "Cart", to: "/cart" }, { label: "Checkout", to: "/checkout" }, { label: "Payment" }]} />
+        <Breadcrumbs
+          items={[
+            { label: "Cart", to: "/cart" },
+            { label: "Checkout", to: "/checkout" },
+            { label: "Payment" },
+          ]}
+        />
         <div className="mt-4">
           <CheckoutSteps current="payment" />
         </div>
@@ -105,8 +112,15 @@ function PaymentPage() {
           <Card className="overflow-hidden animate-[fade-up_0.4s_var(--ease-out-expo)]">
             <div className="flex flex-col items-center gap-4 border-b bg-gradient-to-b from-primary/5 to-transparent p-6 text-center">
               <div className="flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs">
-                <span className={cn("h-2 w-2 rounded-full", expired ? "bg-destructive" : "animate-pulse bg-emerald-500")} />
-                <span className="font-medium">{expired ? "Payment expired" : "Waiting for payment"}</span>
+                <span
+                  className={cn(
+                    "h-2 w-2 rounded-full",
+                    expired ? "bg-destructive" : "animate-pulse bg-emerald-500",
+                  )}
+                />
+                <span className="font-medium">
+                  {expired ? "Payment expired" : "Waiting for payment"}
+                </span>
               </div>
               <h2 className="text-lg font-semibold">Scan to pay with QRIS</h2>
               <div className="inline-flex items-center gap-2 text-2xl font-bold tabular-nums text-foreground">
@@ -157,7 +171,11 @@ function PaymentPage() {
                     </>
                   )}
                 </Button>
-                <Button variant="outline" onClick={() => setInstructionsOpen(true)} className="h-10">
+                <Button
+                  variant="outline"
+                  onClick={() => setInstructionsOpen(true)}
+                  className="h-10"
+                >
                   <Info className="h-4 w-4" /> How to pay
                 </Button>
                 <button
@@ -169,9 +187,21 @@ function PaymentPage() {
               </div>
             </div>
             <div className="grid gap-3 p-4 text-xs text-muted-foreground sm:grid-cols-3">
-              <InfoTile icon={Smartphone} title="Open any app" desc="GoPay, OVO, DANA, ShopeePay, or your bank." />
-              <InfoTile icon={QrCode} title="Scan the QR" desc="Point your camera at the QR to pay." />
-              <InfoTile icon={ShieldCheck} title="Secure & instant" desc="Payment confirms automatically." />
+              <InfoTile
+                icon={Smartphone}
+                title="Open any app"
+                desc="GoPay, OVO, DANA, ShopeePay, or your bank."
+              />
+              <InfoTile
+                icon={QrCode}
+                title="Scan the QR"
+                desc="Point your camera at the QR to pay."
+              />
+              <InfoTile
+                icon={ShieldCheck}
+                title="Secure & instant"
+                desc="Payment confirms automatically."
+              />
             </div>
           </Card>
 
@@ -186,7 +216,9 @@ function PaymentPage() {
                     <span className="line-clamp-1 flex-1 text-muted-foreground">
                       {it.title} <span className="text-xs">×{it.qty}</span>
                     </span>
-                    <span className="tabular-nums font-medium">{formatRupiah(it.price * it.qty)}</span>
+                    <span className="tabular-nums font-medium">
+                      {formatRupiah(it.price * it.qty)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -271,11 +303,13 @@ function QrPattern({ seed }: { seed: string }) {
       {grid.map((c, i) => {
         const row = Math.floor(i / 21);
         const col = i % 21;
-        const corner =
-          (row < 7 && col < 7) || (row < 7 && col > 13) || (row > 13 && col < 7);
+        const corner = (row < 7 && col < 7) || (row < 7 && col > 13) || (row > 13 && col < 7);
         if (corner) {
           const isBorder =
-            row === 0 || col === 0 || row === 6 || col === 6 ||
+            row === 0 ||
+            col === 0 ||
+            row === 6 ||
+            col === 6 ||
             (row > 13 && (row === 14 || row === 20)) ||
             (col > 13 && (col === 14 || col === 20)) ||
             (row > 13 && col < 7 && (row === 14 || row === 20 || col === 0 || col === 6));

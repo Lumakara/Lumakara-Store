@@ -35,7 +35,8 @@ function OrdersPage() {
   const filtered = useMemo(() => {
     let list = [...dashOrders];
     if (filter !== "all") {
-      if (filter === "product" || filter === "service") list = list.filter((o) => o.kind === filter);
+      if (filter === "product" || filter === "service")
+        list = list.filter((o) => o.kind === filter);
       else if (filter === "refunded") list = list.filter((o) => o.paymentStatus === "refunded");
       else list = list.filter((o) => o.status === filter);
     }
@@ -99,7 +100,9 @@ function OrdersPage() {
             onClick={() => setFilter(f.key)}
             className={cn(
               "press whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
-              filter === f.key ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:bg-muted",
+              filter === f.key
+                ? "border-primary bg-primary text-primary-foreground"
+                : "bg-background hover:bg-muted",
             )}
           >
             {f.label}
@@ -136,7 +139,11 @@ function OrdersPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant="secondary" className="gap-1 capitalize">
-                      {o.kind === "service" ? <Wrench className="h-3 w-3" /> : <Package className="h-3 w-3" />}
+                      {o.kind === "service" ? (
+                        <Wrench className="h-3 w-3" />
+                      ) : (
+                        <Package className="h-3 w-3" />
+                      )}
                       {o.kind}
                     </Badge>
                     <StatusPill status={o.status} />

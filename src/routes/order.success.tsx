@@ -23,7 +23,10 @@ function SuccessPage() {
   const order = useCurrentOrder() ?? loadOrderFromStorage();
 
   useEffect(() => {
-    const t = setTimeout(() => toast.success("Delivered", { description: "Check your email for downloads." }), 800);
+    const t = setTimeout(
+      () => toast.success("Delivered", { description: "Check your email for downloads." }),
+      800,
+    );
     return () => clearTimeout(t);
   }, []);
 
@@ -52,7 +55,10 @@ function SuccessPage() {
             <div className="relative">
               <div className="absolute -inset-6 rounded-full bg-emerald-500/20 blur-2xl" />
               <div className="relative flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500 shadow-xl shadow-emerald-500/30">
-                <Check className="h-10 w-10 text-white animate-[scale-in_0.4s_var(--ease-out-expo)]" strokeWidth={3} />
+                <Check
+                  className="h-10 w-10 text-white animate-[scale-in_0.4s_var(--ease-out-expo)]"
+                  strokeWidth={3}
+                />
               </div>
             </div>
             <div>
@@ -82,7 +88,10 @@ function SuccessPage() {
               <h3 className="mb-3 text-sm font-semibold">Purchased items</h3>
               <ul className="space-y-2">
                 {order.items.map((it) => (
-                  <li key={it.key} className="flex items-center justify-between gap-3 rounded-lg border bg-muted/30 p-3 text-sm">
+                  <li
+                    key={it.key}
+                    className="flex items-center justify-between gap-3 rounded-lg border bg-muted/30 p-3 text-sm"
+                  >
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-1 font-medium">{it.title}</p>
                       <p className="text-xs text-muted-foreground">
@@ -117,7 +126,9 @@ function SuccessPage() {
               variant="outline"
               className="h-11"
               onClick={() => {
-                navigator.clipboard.writeText(`I just bought on Lumakara Store — order ${order.id}`);
+                navigator.clipboard.writeText(
+                  `I just bought on Lumakara Store — order ${order.id}`,
+                );
                 toast.success("Copied share link");
               }}
             >
@@ -132,7 +143,8 @@ function SuccessPage() {
         </Card>
 
         <div className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground">
-          <Sparkles className="h-3 w-3 text-primary" /> Earn {Math.floor(order.total / 10000)} reward points on this purchase
+          <Sparkles className="h-3 w-3 text-primary" /> Earn {Math.floor(order.total / 10000)}{" "}
+          reward points on this purchase
         </div>
       </main>
       <BottomNav />

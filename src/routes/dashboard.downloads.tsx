@@ -23,12 +23,19 @@ function DownloadsPage() {
       <Breadcrumbs items={[{ label: "Dashboard", to: "/dashboard" }, { label: "Downloads" }]} />
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Download Center</h1>
-        <p className="text-sm text-muted-foreground">All files for your purchased digital products.</p>
+        <p className="text-sm text-muted-foreground">
+          All files for your purchased digital products.
+        </p>
       </header>
 
       <div className="relative">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search files" className="h-10 pl-9" />
+        <Input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search files"
+          className="h-10 pl-9"
+        />
       </div>
 
       {list.length === 0 ? (
@@ -36,7 +43,11 @@ function DownloadsPage() {
           icon={Package}
           title="No files yet"
           description="Purchased products will appear here for instant download."
-          action={<Button asChild><Link to="/products">Browse products</Link></Button>}
+          action={
+            <Button asChild>
+              <Link to="/products">Browse products</Link>
+            </Button>
+          }
         />
       ) : (
         <div className="grid gap-3 md:grid-cols-2">
@@ -49,7 +60,9 @@ function DownloadsPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="line-clamp-1 text-sm font-semibold">{d.product}</p>
-                    <Badge variant="secondary" className="text-[10px]">{d.version}</Badge>
+                    <Badge variant="secondary" className="text-[10px]">
+                      {d.version}
+                    </Badge>
                   </div>
                   <p className="text-xs text-muted-foreground">
                     {d.category} · {d.size} · Released {d.releasedAt}
@@ -62,7 +75,11 @@ function DownloadsPage() {
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button
                   size="sm"
-                  onClick={() => toast.success("Preparing download", { description: `${d.product} ${d.version}` })}
+                  onClick={() =>
+                    toast.success("Preparing download", {
+                      description: `${d.product} ${d.version}`,
+                    })
+                  }
                 >
                   <Download className="h-4 w-4" /> Download
                 </Button>

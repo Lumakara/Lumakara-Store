@@ -83,7 +83,9 @@ function InvoicePage() {
         <Card className="overflow-hidden">
           <div className="flex flex-wrap items-start justify-between gap-4 border-b bg-muted/20 p-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Invoice</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                Invoice
+              </p>
               <h1 className="mt-1 text-2xl font-semibold tracking-tight">{order.invoiceNo}</h1>
               <p className="mt-1 text-xs text-muted-foreground">
                 Transaction · <span className="font-mono">{order.transactionId}</span>
@@ -106,13 +108,17 @@ function InvoicePage() {
 
           <div className="grid gap-6 border-b p-6 md:grid-cols-2">
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Billed to</p>
+              <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                Billed to
+              </p>
               <p className="text-sm font-medium">{order.customer.name}</p>
               <p className="text-sm text-muted-foreground">{order.customer.email}</p>
               <p className="text-xs text-muted-foreground">{order.customer.language}</p>
             </div>
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">Merchant</p>
+              <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                Merchant
+              </p>
               <p className="text-sm font-medium">Lumakara Store</p>
               <p className="text-sm text-muted-foreground">hello@lumakara.store</p>
               <p className="text-xs text-muted-foreground">Jakarta, Indonesia</p>
@@ -140,7 +146,9 @@ function InvoicePage() {
                     </td>
                     <td className="py-3 text-center tabular-nums">{it.qty}</td>
                     <td className="py-3 text-right tabular-nums">{formatRupiah(it.price)}</td>
-                    <td className="py-3 text-right tabular-nums font-medium">{formatRupiah(it.price * it.qty)}</td>
+                    <td className="py-3 text-right tabular-nums font-medium">
+                      {formatRupiah(it.price * it.qty)}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -156,7 +164,11 @@ function InvoicePage() {
                 />
               )}
               {order.pointsDiscount > 0 && (
-                <Row label="Reward points" value={`−${formatRupiah(order.pointsDiscount)}`} accent />
+                <Row
+                  label="Reward points"
+                  value={`−${formatRupiah(order.pointsDiscount)}`}
+                  accent
+                />
               )}
               <Row label="Service fee" value={formatRupiah(order.serviceFee)} muted />
               <Separator />
@@ -186,7 +198,17 @@ function InvoicePage() {
   );
 }
 
-function Row({ label, value, muted, accent }: { label: string; value: string; muted?: boolean; accent?: boolean }) {
+function Row({
+  label,
+  value,
+  muted,
+  accent,
+}: {
+  label: string;
+  value: string;
+  muted?: boolean;
+  accent?: boolean;
+}) {
   return (
     <div className="flex items-center justify-between">
       <span className="text-muted-foreground">{label}</span>

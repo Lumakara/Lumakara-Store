@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Reward points',
-  description: 'Earning rules, redemption rules, and campaign configuration.',
-  primaryAction: 'New rule',
+  title: "Reward points",
+  description: "Earning rules, redemption rules, and campaign configuration.",
+  primaryAction: "New rule",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/rewards')({
+export const Route = createFileRoute("/admin/rewards")({
   component: Component,
 });

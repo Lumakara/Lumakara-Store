@@ -29,14 +29,27 @@ import { useAuth } from "@/lib/auth-store";
 import { dashboardStats } from "@/lib/dashboard-data";
 
 const NAV = [
-  { section: "Overview", items: [{ to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true }] },
+  {
+    section: "Overview",
+    items: [{ to: "/dashboard", label: "Dashboard", icon: LayoutDashboard, exact: true }],
+  },
   {
     section: "Shopping",
     items: [
-      { to: "/dashboard/orders", label: "Orders", icon: ShoppingBag, badge: dashboardStats.pendingOrders },
+      {
+        to: "/dashboard/orders",
+        label: "Orders",
+        icon: ShoppingBag,
+        badge: dashboardStats.pendingOrders,
+      },
       { to: "/dashboard/downloads", label: "Downloads", icon: Download },
       { to: "/dashboard/licenses", label: "Licenses", icon: Key },
-      { to: "/dashboard/services", label: "Services", icon: Wrench, badge: dashboardStats.activeServices },
+      {
+        to: "/dashboard/services",
+        label: "Services",
+        icon: Wrench,
+        badge: dashboardStats.activeServices,
+      },
       { to: "/dashboard/wishlist", label: "Wishlist", icon: Heart },
     ],
   },
@@ -52,7 +65,12 @@ const NAV = [
   {
     section: "Insights",
     items: [
-      { to: "/dashboard/notifications", label: "Notifications", icon: Bell, badge: dashboardStats.notifications },
+      {
+        to: "/dashboard/notifications",
+        label: "Notifications",
+        icon: Bell,
+        badge: dashboardStats.notifications,
+      },
       { to: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
       { to: "/dashboard/activity", label: "Activity", icon: Activity },
     ],
@@ -70,7 +88,13 @@ const NAV = [
   },
 ] as const;
 
-type NavItem = { to: string; label: string; icon: React.ComponentType<{ className?: string }>; badge?: number; exact?: boolean };
+type NavItem = {
+  to: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  badge?: number;
+  exact?: boolean;
+};
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
@@ -133,14 +157,21 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             className="press flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            <ChevronLeft className={cn("h-4 w-4 transition-transform", collapsed && "rotate-180")} />
+            <ChevronLeft
+              className={cn("h-4 w-4 transition-transform", collapsed && "rotate-180")}
+            />
             {!collapsed && <span>Collapse</span>}
           </button>
         </div>
       </aside>
 
       {/* Mobile drawer */}
-      <div className={cn("fixed inset-0 z-50 md:hidden", mobileOpen ? "pointer-events-auto" : "pointer-events-none")}>
+      <div
+        className={cn(
+          "fixed inset-0 z-50 md:hidden",
+          mobileOpen ? "pointer-events-auto" : "pointer-events-none",
+        )}
+      >
         <div
           onClick={() => setMobileOpen(false)}
           className={cn(
@@ -175,7 +206,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               />
             </div>
           </div>
-          <nav className="flex-1 space-y-3 overflow-y-auto px-2 pb-6" onClick={() => setMobileOpen(false)}>
+          <nav
+            className="flex-1 space-y-3 overflow-y-auto px-2 pb-6"
+            onClick={() => setMobileOpen(false)}
+          >
             {filteredNav.map((section) => (
               <div key={section.section}>
                 <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -202,7 +236,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <Link to="/" className="hidden text-xs text-muted-foreground hover:text-foreground md:inline">
+          <Link
+            to="/"
+            className="hidden text-xs text-muted-foreground hover:text-foreground md:inline"
+          >
             ← Back to store
           </Link>
           <div className="mx-auto flex max-w-md flex-1 items-center">
@@ -220,11 +257,16 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 </span>
               )}
             </Link>
-            <Link to="/profile" className="flex items-center gap-2 rounded-full border bg-background px-1 pr-3 py-1 hover:bg-muted">
+            <Link
+              to="/profile"
+              className="flex items-center gap-2 rounded-full border bg-background px-1 pr-3 py-1 hover:bg-muted"
+            >
               <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-xs font-semibold text-white">
                 {(user?.fullName ?? "L")[0]}
               </span>
-              <span className="hidden text-xs font-medium sm:inline">{user?.fullName?.split(" ")[0] ?? "Guest"}</span>
+              <span className="hidden text-xs font-medium sm:inline">
+                {user?.fullName?.split(" ")[0] ?? "Guest"}
+              </span>
             </Link>
           </div>
         </header>
@@ -257,7 +299,9 @@ function NavLink({ item, collapsed, path }: { item: NavItem; collapsed: boolean;
         to={item.to as "/dashboard"}
         className={cn(
           "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-          active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+          active
+            ? "bg-primary/10 text-primary"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground",
         )}
         title={collapsed ? item.label : undefined}
       >
@@ -265,7 +309,10 @@ function NavLink({ item, collapsed, path }: { item: NavItem; collapsed: boolean;
         <Icon className={cn("h-4 w-4 shrink-0", active && "text-primary")} />
         {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
         {!collapsed && item.badge ? (
-          <Badge variant={active ? "default" : "secondary"} className="h-5 min-w-5 px-1.5 text-[10px]">
+          <Badge
+            variant={active ? "default" : "secondary"}
+            className="h-5 min-w-5 px-1.5 text-[10px]"
+          >
             {item.badge}
           </Badge>
         ) : null}
@@ -274,14 +321,18 @@ function NavLink({ item, collapsed, path }: { item: NavItem; collapsed: boolean;
   );
 }
 
-const MOBILE_NAV: { to: string; label: string; icon: React.ComponentType<{ className?: string }>; exact?: boolean }[] = [
+const MOBILE_NAV: {
+  to: string;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+  exact?: boolean;
+}[] = [
   { to: "/dashboard", label: "Home", icon: LayoutDashboard, exact: true },
   { to: "/dashboard/orders", label: "Orders", icon: ShoppingBag },
   { to: "/dashboard/wishlist", label: "Wishlist", icon: Heart },
   { to: "/dashboard/notifications", label: "Alerts", icon: Bell },
   { to: "/profile", label: "Profile", icon: Settings },
 ];
-
 
 function MobileDashNav({ path }: { path: string }) {
   return (

@@ -53,7 +53,8 @@ export const FloatingInput = forwardRef<HTMLInputElement, FieldProps>(function F
             icon && "left-10",
             "peer-focus:top-2.5 peer-focus:translate-y-0 peer-focus:scale-90 peer-focus:font-medium",
             "peer-[:not(:placeholder-shown)]:top-2.5 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:scale-90 peer-[:not(:placeholder-shown)]:font-medium",
-            invalid && "peer-focus:text-destructive peer-[:not(:placeholder-shown)]:text-destructive",
+            invalid &&
+              "peer-focus:text-destructive peer-[:not(:placeholder-shown)]:text-destructive",
           )}
           style={{ transitionTimingFunction: "var(--ease-apple)", transitionDuration: "200ms" }}
         >
@@ -99,7 +100,10 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordProps>(functio
 
   const checks = [
     { label: "At least 8 characters", ok: String(value).length >= 8 },
-    { label: "Upper & lowercase letter", ok: /[A-Z]/.test(String(value)) && /[a-z]/.test(String(value)) },
+    {
+      label: "Upper & lowercase letter",
+      ok: /[A-Z]/.test(String(value)) && /[a-z]/.test(String(value)),
+    },
     { label: "A number", ok: /\d/.test(String(value)) },
     { label: "A symbol", ok: /[^A-Za-z0-9]/.test(String(value)) },
   ];
@@ -120,10 +124,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordProps>(functio
           onClick={() => setVisible((v) => !v)}
           className="press absolute right-2 top-2 grid h-10 w-10 place-items-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
         >
-          <span
-            key={String(visible)}
-            className="animate-[scale-in_0.15s_var(--ease-apple)]"
-          >
+          <span key={String(visible)} className="animate-[scale-in_0.15s_var(--ease-apple)]">
             {visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </span>
         </button>

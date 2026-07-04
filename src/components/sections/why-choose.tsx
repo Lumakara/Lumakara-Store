@@ -58,8 +58,10 @@ export function WhyChoose() {
         {items.map((it, i) => (
           <Reveal key={it.title} delay={i * 50}>
             <div className="group flex h-full items-start gap-4 rounded-2xl border border-border bg-card p-5 lift">
-              <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-800 transition-transform duration-300 group-hover:scale-110 dark:bg-brand-800 dark:text-brand-100"
-                style={{ transitionTimingFunction: "var(--ease-spring)" }}>
+              <div
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-800 transition-transform duration-300 group-hover:scale-110 dark:bg-brand-800 dark:text-brand-100"
+                style={{ transitionTimingFunction: "var(--ease-spring)" }}
+              >
                 <it.icon className="h-5 w-5" />
               </div>
               <div className="min-w-0">

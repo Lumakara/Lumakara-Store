@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Security',
-  description: 'Sessions, login history, IP restrictions, and backup policy.',
-  primaryAction: 'Rotate keys',
+  title: "Security",
+  description: "Sessions, login history, IP restrictions, and backup policy.",
+  primaryAction: "Rotate keys",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/security')({
+export const Route = createFileRoute("/admin/security")({
   component: Component,
 });

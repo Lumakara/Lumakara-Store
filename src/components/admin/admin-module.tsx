@@ -26,7 +26,11 @@ export function AdminModulePage({
   description?: string;
   actions?: ReactNode;
   stats?: { label: string; value: string | number; hint?: string }[];
-  sections?: { title: string; description?: string; items: { label: string; hint?: string; badge?: string }[] }[];
+  sections?: {
+    title: string;
+    description?: string;
+    items: { label: string; hint?: string; badge?: string }[];
+  }[];
   children?: ReactNode;
 }) {
   return (
@@ -36,7 +40,9 @@ export function AdminModulePage({
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => (
             <Card key={s.label} className="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{s.label}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+                {s.label}
+              </p>
               <p className="mt-1 text-xl font-bold tabular-nums">{s.value}</p>
               {s.hint && <p className="mt-0.5 text-xs text-muted-foreground">{s.hint}</p>}
             </Card>
@@ -48,7 +54,9 @@ export function AdminModulePage({
         <Card key={section.title} className="p-5">
           <div className="mb-3">
             <h2 className="text-sm font-semibold">{section.title}</h2>
-            {section.description && <p className="mt-0.5 text-xs text-muted-foreground">{section.description}</p>}
+            {section.description && (
+              <p className="mt-0.5 text-xs text-muted-foreground">{section.description}</p>
+            )}
           </div>
           <ul className="divide-y">
             {section.items.map((it) => (
@@ -58,7 +66,11 @@ export function AdminModulePage({
                   {it.hint && <p className="mt-0.5 text-xs text-muted-foreground">{it.hint}</p>}
                 </div>
                 <div className="flex items-center gap-2">
-                  {it.badge && <Badge variant="secondary" className="text-[10px]">{it.badge}</Badge>}
+                  {it.badge && (
+                    <Badge variant="secondary" className="text-[10px]">
+                      {it.badge}
+                    </Badge>
+                  )}
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
                 </div>
               </li>
@@ -78,7 +90,11 @@ export function makeSimpleModule(config: {
   title: string;
   description?: string;
   stats?: { label: string; value: string | number; hint?: string }[];
-  sections?: { title: string; description?: string; items: { label: string; hint?: string; badge?: string }[] }[];
+  sections?: {
+    title: string;
+    description?: string;
+    items: { label: string; hint?: string; badge?: string }[];
+  }[];
   primaryAction?: string;
   learnMoreHref?: string;
 }) {
@@ -101,7 +117,8 @@ export function makeSimpleModule(config: {
         sections={config.sections}
       >
         <Card className={cn("p-6 text-sm text-muted-foreground")}>
-          Configure this module. All actions are wired to placeholder handlers and ready for backend integration.
+          Configure this module. All actions are wired to placeholder handlers and ready for backend
+          integration.
         </Card>
       </AdminModulePage>
     );

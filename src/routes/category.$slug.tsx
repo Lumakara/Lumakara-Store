@@ -73,13 +73,14 @@ function CategoryPage() {
   const products = useMemo(() => {
     if (detail.parentKind !== "product") return [];
     return allProducts.filter((p) => matches.includes(p.category));
-  }, [detail.slug, matches]);
+  }, [detail.slug, matches, detail.parentKey]);
 
   const filtered = useMemo(() => {
     if (sub === "All") return products;
-    return products.filter((p) =>
-      p.title.toLowerCase().includes(sub.toLowerCase()) ||
-      p.category.toLowerCase().includes(sub.toLowerCase()),
+    return products.filter(
+      (p) =>
+        p.title.toLowerCase().includes(sub.toLowerCase()) ||
+        p.category.toLowerCase().includes(sub.toLowerCase()),
     );
   }, [products, sub]);
 
@@ -91,12 +92,7 @@ function CategoryPage() {
       <AppHeader />
 
       <main className="container-app pt-6 pb-16">
-        <Breadcrumbs
-          items={[
-            { label: "Categories", to: "/products" },
-            { label: detail.title },
-          ]}
-        />
+        <Breadcrumbs items={[{ label: "Categories", to: "/products" }, { label: detail.title }]} />
 
         {/* Banner */}
         <section
@@ -146,7 +142,9 @@ function CategoryPage() {
         {featured.length > 0 && (
           <section className="mt-10">
             <div className="mb-4 flex items-end justify-between">
-              <h2 className="text-lg font-semibold tracking-tight sm:text-xl">Featured collection</h2>
+              <h2 className="text-lg font-semibold tracking-tight sm:text-xl">
+                Featured collection
+              </h2>
               <Link
                 to="/products"
                 className="hidden text-sm font-medium text-primary hover:underline sm:inline"
@@ -170,9 +168,7 @@ function CategoryPage() {
             <h2 className="text-lg font-semibold tracking-tight sm:text-xl">
               All {detail.title.toLowerCase()}
             </h2>
-            <span className="text-sm text-muted-foreground">
-              {filtered.length} items
-            </span>
+            <span className="text-sm text-muted-foreground">{filtered.length} items</span>
           </div>
 
           {filtered.length === 0 ? (
@@ -220,9 +216,7 @@ function CategoryPage() {
                     Explore
                   </div>
                   <h3 className="mt-2 text-base font-semibold">{c.title}</h3>
-                  <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
-                    {c.description}
-                  </p>
+                  <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{c.description}</p>
                   <div className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-all group-hover:gap-2">
                     View <ArrowRight className="h-3.5 w-3.5" />
                   </div>
@@ -234,9 +228,7 @@ function CategoryPage() {
 
         {/* Similar products */}
         <section className="mt-12">
-          <h2 className="mb-4 text-lg font-semibold tracking-tight sm:text-xl">
-            Similar products
-          </h2>
+          <h2 className="mb-4 text-lg font-semibold tracking-tight sm:text-xl">Similar products</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
             {allProducts.slice(-4).map((p) => (
               <ProductCard key={p.id} product={p} compact onQuickPreview={setPreview} />

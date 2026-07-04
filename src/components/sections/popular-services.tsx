@@ -50,16 +50,14 @@ export function PopularServices() {
                   "group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 lift",
                 )}
               >
-                <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-800 text-brand-100 shadow-sm transition-transform duration-300 group-hover:scale-110 dark:bg-brand-100 dark:text-brand-800"
-                  style={{ transitionTimingFunction: "var(--ease-spring)" }}>
+                <div
+                  className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-800 text-brand-100 shadow-sm transition-transform duration-300 group-hover:scale-110 dark:bg-brand-100 dark:text-brand-800"
+                  style={{ transitionTimingFunction: "var(--ease-spring)" }}
+                >
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 text-base font-semibold tracking-tight">
-                  {s.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-muted-foreground">
-                  {s.description}
-                </p>
+                <h3 className="mt-4 text-base font-semibold tracking-tight">{s.title}</h3>
+                <p className="mt-1.5 text-sm text-muted-foreground">{s.description}</p>
                 <div className="mt-3 flex items-center gap-3 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1">
                     <Clock className="h-3 w-3" /> {s.eta}

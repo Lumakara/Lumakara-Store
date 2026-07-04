@@ -8,7 +8,10 @@ export const Route = createFileRoute("/promotions")({
   head: () => ({
     meta: [
       { title: "Promotions — Lumakara Store" },
-      { name: "description", content: "Active campaigns, seasonal promotions, and member-only offers at Lumakara Store." },
+      {
+        name: "description",
+        content: "Active campaigns, seasonal promotions, and member-only offers at Lumakara Store.",
+      },
       { property: "og:title", content: "Lumakara Promotions" },
       { property: "og:description", content: "Active campaigns and offers." },
     ],
@@ -42,7 +45,10 @@ function PromotionsPage() {
               <p className="mt-2 text-sm text-white/85">{p.description}</p>
               <div className="mt-6 flex items-center justify-between text-xs text-white/80">
                 <span>Ends {p.expires}</span>
-                <Link to="/products" className="press inline-flex items-center gap-1 rounded-full bg-white text-primary px-3.5 py-1.5 text-xs font-semibold">
+                <Link
+                  to="/products"
+                  className="press inline-flex items-center gap-1 rounded-full bg-white text-primary px-3.5 py-1.5 text-xs font-semibold"
+                >
                   {p.cta}
                 </Link>
               </div>

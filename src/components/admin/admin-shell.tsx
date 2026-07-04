@@ -1,11 +1,42 @@
 import { useState, useMemo } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  LayoutDashboard, Package, Wrench, Layers, ShoppingCart, CreditCard,
-  Users, UserCog, ShieldCheck, Key, Download, FileText, HelpCircle,
-  Megaphone, Star, Bell, Mail, LifeBuoy, Crown, Sparkles, Ticket, Image,
-  Globe, Palette, Settings, Lock, Database, Activity, ScrollText,
-  BarChart3, ChevronLeft, Menu, X, Search, Plus, Command,
+  LayoutDashboard,
+  Package,
+  Wrench,
+  Layers,
+  ShoppingCart,
+  CreditCard,
+  Users,
+  UserCog,
+  ShieldCheck,
+  Key,
+  Download,
+  FileText,
+  HelpCircle,
+  Megaphone,
+  Star,
+  Bell,
+  Mail,
+  LifeBuoy,
+  Crown,
+  Sparkles,
+  Ticket,
+  Image,
+  Globe,
+  Palette,
+  Settings,
+  Lock,
+  Database,
+  Activity,
+  ScrollText,
+  BarChart3,
+  ChevronLeft,
+  Menu,
+  X,
+  Search,
+  Plus,
+  Command,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -111,8 +142,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const filtered = useMemo(() => {
     if (!search.trim()) return NAV;
     const q = search.toLowerCase();
-    return NAV.map((s) => ({ ...s, items: s.items.filter((i) => i.label.toLowerCase().includes(q)) }))
-      .filter((s) => s.items.length > 0);
+    return NAV.map((s) => ({
+      ...s,
+      items: s.items.filter((i) => i.label.toLowerCase().includes(q)),
+    })).filter((s) => s.items.length > 0);
   }, [search]);
 
   return (
@@ -160,17 +193,27 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             className="press flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground hover:bg-muted"
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
-            <ChevronLeft className={cn("h-4 w-4 transition-transform", collapsed && "rotate-180")} />
+            <ChevronLeft
+              className={cn("h-4 w-4 transition-transform", collapsed && "rotate-180")}
+            />
             {!collapsed && <span>Collapse</span>}
           </button>
         </div>
       </aside>
 
       {/* Mobile drawer */}
-      <div className={cn("fixed inset-0 z-50 md:hidden", mobileOpen ? "pointer-events-auto" : "pointer-events-none")}>
+      <div
+        className={cn(
+          "fixed inset-0 z-50 md:hidden",
+          mobileOpen ? "pointer-events-auto" : "pointer-events-none",
+        )}
+      >
         <div
           onClick={() => setMobileOpen(false)}
-          className={cn("absolute inset-0 bg-foreground/40 backdrop-blur-sm transition-opacity", mobileOpen ? "opacity-100" : "opacity-0")}
+          className={cn(
+            "absolute inset-0 bg-foreground/40 backdrop-blur-sm transition-opacity",
+            mobileOpen ? "opacity-100" : "opacity-0",
+          )}
         />
         <aside
           className={cn(
@@ -180,11 +223,18 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         >
           <div className="flex items-center justify-between px-4 py-3">
             <Brand collapsed={false} />
-            <button onClick={() => setMobileOpen(false)} className="press rounded-lg p-2 hover:bg-muted" aria-label="Close menu">
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="press rounded-lg p-2 hover:bg-muted"
+              aria-label="Close menu"
+            >
               <X className="h-5 w-5" />
             </button>
           </div>
-          <nav className="flex-1 space-y-3 overflow-y-auto px-2 pb-6" onClick={() => setMobileOpen(false)}>
+          <nav
+            className="flex-1 space-y-3 overflow-y-auto px-2 pb-6"
+            onClick={() => setMobileOpen(false)}
+          >
             {NAV.map((section) => (
               <div key={section.section}>
                 <p className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
@@ -211,13 +261,19 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <Link to="/" className="hidden text-xs text-muted-foreground hover:text-foreground md:inline">
+          <Link
+            to="/"
+            className="hidden text-xs text-muted-foreground hover:text-foreground md:inline"
+          >
             ← Storefront
           </Link>
           <div className="mx-auto flex max-w-md flex-1 items-center">
             <div className="relative w-full">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-              <Input placeholder="Search products, orders, customers…" className="h-9 pl-8 pr-14 text-sm" />
+              <Input
+                placeholder="Search products, orders, customers…"
+                className="h-9 pl-8 pr-14 text-sm"
+              />
               <kbd className="pointer-events-none absolute right-2 top-1/2 hidden -translate-y-1/2 items-center gap-1 rounded border bg-muted px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground sm:inline-flex">
                 <Command className="h-3 w-3" /> K
               </kbd>
@@ -236,7 +292,10 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                 5
               </span>
             </Link>
-            <Link to="/profile" className="flex items-center gap-2 rounded-full border bg-background px-1 pr-3 py-1 hover:bg-muted">
+            <Link
+              to="/profile"
+              className="flex items-center gap-2 rounded-full border bg-background px-1 pr-3 py-1 hover:bg-muted"
+            >
               <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-xs font-semibold text-white">
                 {(user?.fullName ?? "A")[0]}
               </span>
@@ -259,7 +318,9 @@ function Brand({ collapsed }: { collapsed: boolean }) {
       {!collapsed && (
         <div className="min-w-0">
           <p className="truncate text-sm font-bold tracking-tight">Lumakara</p>
-          <p className="truncate text-[10px] uppercase tracking-widest text-muted-foreground">Admin</p>
+          <p className="truncate text-[10px] uppercase tracking-widest text-muted-foreground">
+            Admin
+          </p>
         </div>
       )}
     </Link>
@@ -275,7 +336,9 @@ function NavLink({ item, collapsed, path }: { item: Item; collapsed: boolean; pa
         to={item.to as "/admin"}
         className={cn(
           "group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-          active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+          active
+            ? "bg-primary/10 text-primary"
+            : "text-muted-foreground hover:bg-muted hover:text-foreground",
         )}
         title={collapsed ? item.label : undefined}
       >
@@ -283,7 +346,10 @@ function NavLink({ item, collapsed, path }: { item: Item; collapsed: boolean; pa
         <Icon className={cn("h-4 w-4 shrink-0", active && "text-primary")} />
         {!collapsed && <span className="min-w-0 flex-1 truncate">{item.label}</span>}
         {!collapsed && item.badge ? (
-          <Badge variant={active ? "default" : "secondary"} className="h-5 min-w-5 px-1.5 text-[10px]">
+          <Badge
+            variant={active ? "default" : "secondary"}
+            className="h-5 min-w-5 px-1.5 text-[10px]"
+          >
             {item.badge}
           </Badge>
         ) : null}

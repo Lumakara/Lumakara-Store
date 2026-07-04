@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Payments',
-  description: 'QRIS transactions, verification, and payment logs.',
-  primaryAction: 'Reconcile',
+  title: "Payments",
+  description: "QRIS transactions, verification, and payment logs.",
+  primaryAction: "Reconcile",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/payments')({
+export const Route = createFileRoute("/admin/payments")({
   component: Component,
 });

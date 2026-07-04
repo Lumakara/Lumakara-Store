@@ -40,7 +40,9 @@ function VouchersPage() {
             onClick={() => setTab(t.key)}
             className={cn(
               "press flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition-all",
-              tab === t.key ? "bg-background shadow-sm" : "text-muted-foreground hover:text-foreground",
+              tab === t.key
+                ? "bg-background shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
             )}
           >
             <t.icon className="h-3.5 w-3.5" /> {t.label}
@@ -49,7 +51,11 @@ function VouchersPage() {
       </div>
 
       {list.length === 0 ? (
-        <EmptyState icon={TicketIcon} title={`No ${tab} vouchers`} description="Vouchers you claim will appear here." />
+        <EmptyState
+          icon={TicketIcon}
+          title={`No ${tab} vouchers`}
+          description="Vouchers you claim will appear here."
+        />
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((v) => (
@@ -64,7 +70,9 @@ function VouchersPage() {
               <div className="absolute -right-3 top-1/2 h-6 w-6 -translate-y-1/2 rounded-full bg-background" />
               <div className="mb-2 flex items-center justify-between">
                 <TicketIcon className="h-4 w-4 text-primary" />
-                <Badge variant="secondary" className="text-[10px] capitalize">{v.state}</Badge>
+                <Badge variant="secondary" className="text-[10px] capitalize">
+                  {v.state}
+                </Badge>
               </div>
               <p className="text-lg font-bold tracking-wider text-primary">{v.code}</p>
               <p className="mt-1 text-sm font-medium">{v.label}</p>

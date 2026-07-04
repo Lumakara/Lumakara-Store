@@ -51,14 +51,18 @@ function SettingsPage() {
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
                 <p className="text-sm font-medium">Show announcement bar</p>
-                <p className="text-xs text-muted-foreground">Displayed at the very top of every page.</p>
+                <p className="text-xs text-muted-foreground">
+                  Displayed at the very top of every page.
+                </p>
               </div>
               <Switch />
             </div>
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
                 <p className="text-sm font-medium">Maintenance mode</p>
-                <p className="text-xs text-muted-foreground">Temporarily disable storefront checkout.</p>
+                <p className="text-xs text-muted-foreground">
+                  Temporarily disable storefront checkout.
+                </p>
               </div>
               <Switch />
             </div>

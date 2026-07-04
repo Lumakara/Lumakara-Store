@@ -34,12 +34,8 @@ export function ErrorState({
         </div>
       </div>
       <h3 className="mt-5 text-base font-semibold">{title}</h3>
-      {description && (
-        <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
-      )}
-      {error && (
-        <p className="mt-2 max-w-sm text-xs text-muted-foreground/80">{error}</p>
-      )}
+      {description && <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>}
+      {error && <p className="mt-2 max-w-sm text-xs text-muted-foreground/80">{error}</p>}
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         {onRetry && (
           <button

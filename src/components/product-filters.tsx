@@ -32,13 +32,7 @@ export const defaultFilters: Filters = {
 const priceMin = 0;
 const priceMax = 1000000;
 
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-3 border-b border-border pb-5 last:border-b-0">
       <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
@@ -90,7 +84,11 @@ export function ProductFilters({
                 checked={filters.categories.includes(c)}
                 onCheckedChange={() => toggleCategory(c)}
               />
-              <span className={cn(filters.categories.includes(c) ? "font-medium" : "text-muted-foreground")}>
+              <span
+                className={cn(
+                  filters.categories.includes(c) ? "font-medium" : "text-muted-foreground",
+                )}
+              >
                 {c}
               </span>
             </label>
@@ -132,7 +130,9 @@ export function ProductFilters({
                   : "border-border bg-background text-muted-foreground hover:border-primary/40",
               )}
             >
-              {r === 0 ? "Any" : (
+              {r === 0 ? (
+                "Any"
+              ) : (
                 <>
                   <Star className="h-3 w-3 fill-current" /> {r}+
                 </>

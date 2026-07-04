@@ -8,7 +8,11 @@ const STEPS = [
   { key: "confirmation", label: "Done" },
 ] as const;
 
-export function CheckoutSteps({ current }: { current: "cart" | "checkout" | "payment" | "confirmation" }) {
+export function CheckoutSteps({
+  current,
+}: {
+  current: "cart" | "checkout" | "payment" | "confirmation";
+}) {
   const idx = STEPS.findIndex((s) => s.key === current);
   return (
     <div className="mx-auto w-full max-w-3xl">

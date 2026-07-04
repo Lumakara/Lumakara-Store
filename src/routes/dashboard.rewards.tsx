@@ -23,7 +23,9 @@ function RewardsPage() {
       <Breadcrumbs items={[{ label: "Dashboard", to: "/dashboard" }, { label: "Rewards" }]} />
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Reward Center</h1>
-        <p className="text-sm text-muted-foreground">Earn points on every purchase and redeem for perks.</p>
+        <p className="text-sm text-muted-foreground">
+          Earn points on every purchase and redeem for perks.
+        </p>
       </header>
 
       <Card className="relative overflow-hidden bg-gradient-to-br from-brand-800 via-brand-700 to-brand-900 p-6 text-brand-50">
@@ -41,7 +43,9 @@ function RewardsPage() {
             <div className="mt-3 h-1.5 w-full max-w-sm rounded-full bg-brand-100/20">
               <div
                 className="h-full rounded-full bg-brand-100"
-                style={{ width: `${Math.min(100, (dashboardStats.rewardPoints / nextTierAt) * 100)}%` }}
+                style={{
+                  width: `${Math.min(100, (dashboardStats.rewardPoints / nextTierAt) * 100)}%`,
+                }}
               />
             </div>
           </div>
@@ -106,7 +110,9 @@ function RewardsPage() {
                 <span
                   className={cn(
                     "shrink-0 tabular-nums font-semibold",
-                    h.kind === "earn" ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400",
+                    h.kind === "earn"
+                      ? "text-emerald-600 dark:text-emerald-400"
+                      : "text-amber-600 dark:text-amber-400",
                   )}
                 >
                   {h.kind === "earn" ? "+" : ""}

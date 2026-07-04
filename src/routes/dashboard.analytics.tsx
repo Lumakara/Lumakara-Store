@@ -113,7 +113,10 @@ function AnalyticsPage() {
                     </span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
+                    <div
+                      className="h-full rounded-full bg-primary transition-all"
+                      style={{ width: `${pct}%` }}
+                    />
                   </div>
                 </li>
               );
@@ -125,7 +128,15 @@ function AnalyticsPage() {
   );
 }
 
-function StatCard({ icon: Icon, label, value }: { icon: React.ComponentType<{ className?: string }>; label: string; value: string }) {
+function StatCard({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+}) {
   return (
     <Card className="p-4">
       <div className="flex items-center gap-2 text-muted-foreground">

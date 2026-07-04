@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { makeSimpleModule } from "@/components/admin/admin-module";
 
 const Component = makeSimpleModule({
-  title: 'Media library',
-  description: 'Images, videos, and documents with folders and search.',
-  primaryAction: 'Upload',
+  title: "Media library",
+  description: "Images, videos, and documents with folders and search.",
+  primaryAction: "Upload",
   stats: [
     { label: "Total", value: "—", hint: "Placeholder" },
     { label: "Active", value: "—", hint: "Placeholder" },
@@ -34,6 +34,6 @@ const Component = makeSimpleModule({
   ],
 });
 
-export const Route = createFileRoute('/admin/media')({
+export const Route = createFileRoute("/admin/media")({
   component: Component,
 });

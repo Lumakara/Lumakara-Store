@@ -23,16 +23,22 @@ export function AdminStatCard({
 }) {
   const positive = (delta ?? 0) >= 0;
   const toneClass =
-    tone === "warn" ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-    : tone === "danger" ? "bg-destructive/10 text-destructive"
-    : tone === "success" ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
-    : tone === "accent" ? "bg-primary/10 text-primary"
-    : "bg-primary/10 text-primary";
+    tone === "warn"
+      ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
+      : tone === "danger"
+        ? "bg-destructive/10 text-destructive"
+        : tone === "success"
+          ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+          : tone === "accent"
+            ? "bg-primary/10 text-primary"
+            : "bg-primary/10 text-primary";
 
   return (
     <Card className="p-4">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+          {label}
+        </p>
         {Icon && (
           <span className={cn("grid h-8 w-8 place-items-center rounded-lg", toneClass)}>
             <Icon className="h-4 w-4" />
@@ -45,9 +51,15 @@ export function AdminStatCard({
         {suffix}
       </p>
       {typeof delta === "number" && (
-        <p className={cn("mt-1 flex items-center gap-1 text-xs font-medium", positive ? "text-emerald-600 dark:text-emerald-400" : "text-destructive")}>
+        <p
+          className={cn(
+            "mt-1 flex items-center gap-1 text-xs font-medium",
+            positive ? "text-emerald-600 dark:text-emerald-400" : "text-destructive",
+          )}
+        >
           {positive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
-          {positive ? "+" : ""}{delta}% vs last period
+          {positive ? "+" : ""}
+          {delta}% vs last period
         </p>
       )}
     </Card>

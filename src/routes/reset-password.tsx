@@ -123,11 +123,7 @@ function ResetPasswordPage() {
             }}
             error={errors.confirm}
           />
-          <Button
-            type="submit"
-            disabled={loading}
-            className="press h-11 w-full rounded-full"
-          >
+          <Button type="submit" disabled={loading} className="press h-11 w-full rounded-full">
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" /> Updating…

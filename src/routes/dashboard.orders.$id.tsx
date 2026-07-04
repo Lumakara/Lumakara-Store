@@ -59,7 +59,11 @@ function OrderDetail() {
         <div className="flex items-center gap-2">
           <StatusPill status={order.status} />
           <Badge variant="secondary" className="gap-1 capitalize">
-            {order.kind === "service" ? <Wrench className="h-3 w-3" /> : <Package className="h-3 w-3" />}
+            {order.kind === "service" ? (
+              <Wrench className="h-3 w-3" />
+            ) : (
+              <Package className="h-3 w-3" />
+            )}
             {order.kind}
           </Badge>
         </div>
@@ -81,7 +85,9 @@ function OrderDetail() {
                       <span className="capitalize">{it.variant}</span> · Qty {it.qty}
                     </p>
                   </div>
-                  <p className="text-sm font-semibold tabular-nums">{formatRupiah(it.price * it.qty)}</p>
+                  <p className="text-sm font-semibold tabular-nums">
+                    {formatRupiah(it.price * it.qty)}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -95,7 +101,11 @@ function OrderDetail() {
                 <Row label="Voucher" value={`−${formatRupiah(order.voucherDiscount)}`} accent />
               ) : null}
               {order.pointsUsed ? (
-                <Row label={`Reward points (${order.pointsUsed})`} value={`−${formatRupiah(order.pointsUsed)}`} accent />
+                <Row
+                  label={`Reward points (${order.pointsUsed})`}
+                  value={`−${formatRupiah(order.pointsUsed)}`}
+                  accent
+                />
               ) : null}
               <Row label="Service fee" value={formatRupiah(serviceFee)} muted />
               <Separator />
@@ -109,10 +119,15 @@ function OrderDetail() {
           <Card className="p-5">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-sm font-semibold">Payment information</h3>
-              <Badge variant="secondary" className="capitalize">{order.paymentStatus}</Badge>
+              <Badge variant="secondary" className="capitalize">
+                {order.paymentStatus}
+              </Badge>
             </div>
             <div className="grid gap-2 text-sm sm:grid-cols-2">
-              <Info label="Transaction ID" value={<span className="font-mono">{order.transactionId}</span>} />
+              <Info
+                label="Transaction ID"
+                value={<span className="font-mono">{order.transactionId}</span>}
+              />
               <Info label="Payment method" value="QRIS" />
               <Info label="Payment date" value={new Date(order.createdAt).toLocaleString()} />
               <Info label="Currency" value="IDR" />
@@ -154,11 +169,23 @@ function OrderDetail() {
   );
 }
 
-function Row({ label, value, accent, muted }: { label: string; value: string; accent?: boolean; muted?: boolean }) {
+function Row({
+  label,
+  value,
+  accent,
+  muted,
+}: {
+  label: string;
+  value: string;
+  accent?: boolean;
+  muted?: boolean;
+}) {
   return (
     <div className="flex items-center justify-between">
       <span className="text-muted-foreground">{label}</span>
-      <span className={`tabular-nums font-medium ${accent ? "text-primary" : ""} ${muted ? "text-muted-foreground" : ""}`}>
+      <span
+        className={`tabular-nums font-medium ${accent ? "text-primary" : ""} ${muted ? "text-muted-foreground" : ""}`}
+      >
         {value}
       </span>
     </div>

@@ -76,8 +76,7 @@
   --font-sans:
     "SF Pro Display", "SF Pro Text", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     system-ui, sans-serif;
-  --font-mono:
-    "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* 8pt spacing grid */
   --spacing: 0.5rem; /* 8px base */
@@ -103,24 +102,50 @@
   --animate-blur-in: blur-in 0.6s var(--ease-apple);
 
   @keyframes fade-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   @keyframes scale-in {
-    from { opacity: 0; transform: scale(0.96); }
-    to { opacity: 1; transform: scale(1); }
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
   @keyframes shimmer {
-    from { background-position: -200% 0; }
-    to { background-position: 200% 0; }
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
   }
   @keyframes blur-in {
-    from { filter: blur(20px); opacity: 0; }
-    to { filter: blur(0); opacity: 1; }
+    from {
+      filter: blur(20px);
+      opacity: 0;
+    }
+    to {
+      filter: blur(0);
+      opacity: 1;
+    }
   }
 }
 
@@ -131,12 +156,12 @@
   --radius: 0.75rem;
 
   /* Brand ramp */
-  --brand-950: oklch(0.22 0.028 165);   /* #051F20 */
-  --brand-900: oklch(0.28 0.034 168);   /* #0B2B26 */
-  --brand-800: oklch(0.34 0.038 168);   /* #163832 */
-  --brand-700: oklch(0.42 0.045 165);   /* #235347 */
-  --brand-400: oklch(0.74 0.06 148);    /* #8EB69B */
-  --brand-100: oklch(0.94 0.033 150);   /* #DAF1DE */
+  --brand-950: oklch(0.22 0.028 165); /* #051F20 */
+  --brand-900: oklch(0.28 0.034 168); /* #0B2B26 */
+  --brand-800: oklch(0.34 0.038 168); /* #163832 */
+  --brand-700: oklch(0.42 0.045 165); /* #235347 */
+  --brand-400: oklch(0.74 0.06 148); /* #8EB69B */
+  --brand-100: oklch(0.94 0.033 150); /* #DAF1DE */
 
   --background: oklch(0.99 0.005 150);
   --foreground: oklch(0.22 0.028 165);
@@ -245,7 +270,12 @@
     letter-spacing: -0.01em;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     letter-spacing: -0.025em;
     font-weight: 600;
   }
@@ -280,8 +310,12 @@
 /* Micro-interaction primitives */
 @utility press {
   transition: transform 200ms var(--ease-apple);
-  &:hover { transform: scale(1.02); }
-  &:active { transform: scale(0.98); }
+  &:hover {
+    transform: scale(1.02);
+  }
+  &:active {
+    transform: scale(0.98);
+  }
 }
 
 @utility lift {
@@ -310,7 +344,9 @@
 @utility img-blur-up {
   filter: blur(20px);
   transition: filter 600ms var(--ease-apple);
-  &.loaded { filter: blur(0); }
+  &.loaded {
+    filter: blur(0);
+  }
 }
 
 /* Global container */
@@ -320,17 +356,17 @@
   padding-inline: 1rem;
   max-width: 1280px;
 
-  @media (min-width: 640px) { padding-inline: 1.5rem; }
-  @media (min-width: 1024px) { padding-inline: 2rem; }
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
 }
 
 /* Gradient brand text */
 @utility text-gradient-brand {
-  background: linear-gradient(
-    135deg,
-    var(--color-brand-700) 0%,
-    var(--color-brand-400) 100%
-  );
+  background: linear-gradient(135deg, var(--color-brand-700) 0%, var(--color-brand-400) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

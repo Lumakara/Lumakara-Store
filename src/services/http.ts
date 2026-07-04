@@ -6,16 +6,17 @@
 export const BASE_URL = "";
 
 export class ApiError extends Error {
-  constructor(public status: number, message: string, public body?: unknown) {
+  constructor(
+    public status: number,
+    message: string,
+    public body?: unknown,
+  ) {
     super(message);
     this.name = "ApiError";
   }
 }
 
-export async function http<T>(
-  path: string,
-  init: RequestInit = {},
-): Promise<T> {
+export async function http<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
     headers: {

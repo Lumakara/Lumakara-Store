@@ -53,7 +53,10 @@ export const Route = createFileRoute("/cart")({
   head: () => ({
     meta: [
       { title: "Your Cart — Lumakara Store" },
-      { name: "description", content: "Review your selected digital products and services before checkout." },
+      {
+        name: "description",
+        content: "Review your selected digital products and services before checkout.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -73,13 +76,17 @@ function CartPage() {
   const allSelected = activeItems.length > 0 && activeItems.every((i) => i.selected);
 
   const onApplyCode = () => {
-    const v = availableVouchers.find((v) => v.code.toLowerCase() === voucherInput.trim().toLowerCase());
+    const v = availableVouchers.find(
+      (v) => v.code.toLowerCase() === voucherInput.trim().toLowerCase(),
+    );
     if (!v) {
       toast.error("Voucher not found", { description: "Check the code and try again." });
       return;
     }
     if (totals.subtotal < (v.minSpend ?? 0)) {
-      toast.error("Minimum spend not met", { description: `Requires ${formatRupiah(v.minSpend!)}` });
+      toast.error("Minimum spend not met", {
+        description: `Requires ${formatRupiah(v.minSpend!)}`,
+      });
       return;
     }
     applyVoucher(v);
@@ -170,9 +177,12 @@ function CartPage() {
                         disabled={!eligible}
                         onClick={() => {
                           applyVoucher(active ? null : v);
-                          toast[active ? "message" : "success"](active ? "Voucher removed" : "Voucher applied", {
-                            description: v.label,
-                          });
+                          toast[active ? "message" : "success"](
+                            active ? "Voucher removed" : "Voucher applied",
+                            {
+                              description: v.label,
+                            },
+                          );
                         }}
                         className={cn(
                           "group relative overflow-hidden rounded-xl border p-3 text-left transition-all",
@@ -182,7 +192,9 @@ function CartPage() {
                         )}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold tracking-widest text-primary">{v.code}</span>
+                          <span className="text-xs font-bold tracking-widest text-primary">
+                            {v.code}
+                          </span>
                           <span
                             role="button"
                             onClick={(e) => {
@@ -213,7 +225,10 @@ function CartPage() {
                     <h3 className="text-sm font-semibold">Reward Points</h3>
                   </div>
                   <span className="text-xs text-muted-foreground">
-                    Balance: <span className="font-semibold text-foreground">{cart.pointsBalance.toLocaleString()}</span>
+                    Balance:{" "}
+                    <span className="font-semibold text-foreground">
+                      {cart.pointsBalance.toLocaleString()}
+                    </span>
                   </span>
                 </div>
                 <div className="flex items-center gap-4">
@@ -229,7 +244,8 @@ function CartPage() {
                   </span>
                 </div>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Remaining after order: {(cart.pointsBalance - cart.pointsUsed).toLocaleString()} pts
+                  Remaining after order: {(cart.pointsBalance - cart.pointsUsed).toLocaleString()}{" "}
+                  pts
                 </p>
               </Card>
 
@@ -269,7 +285,11 @@ function CartPage() {
               <p className="text-xs text-muted-foreground">Total ({totals.itemCount} items)</p>
               <p className="text-lg font-bold tabular-nums">{formatRupiah(totals.total)}</p>
             </div>
-            <Button onClick={() => navigate({ to: "/checkout" })} disabled={totals.itemCount === 0} className="h-11 flex-1 max-w-[200px]">
+            <Button
+              onClick={() => navigate({ to: "/checkout" })}
+              disabled={totals.itemCount === 0}
+              className="h-11 flex-1 max-w-[200px]"
+            >
               Checkout <ChevronRight className="h-4 w-4" />
             </Button>
           </div>
@@ -319,7 +339,9 @@ function CartRow({ item }: { item: CartItem }) {
                 </>
               )}
             </div>
-            <p className="mt-0.5 text-xs text-muted-foreground">Seller: {item.seller ?? "Lumakara"}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Seller: {item.seller ?? "Lumakara"}
+            </p>
             {stockWarn && (
               <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-destructive">
                 <AlertCircle className="h-3 w-3" /> Only {item.stockLeft} left
@@ -405,7 +427,9 @@ function CartRow({ item }: { item: CartItem }) {
                 }}
                 className={cn(
                   "rounded-md border px-2 py-1.5 text-xs font-medium capitalize transition-colors",
-                  v === item.variant ? "border-primary bg-primary/10 text-primary" : "border-transparent hover:bg-background",
+                  v === item.variant
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-transparent hover:bg-background",
                 )}
               >
                 {v}
@@ -470,14 +494,20 @@ function SummaryCard({
         <Separator />
         <div className="flex items-baseline justify-between">
           <span className="text-sm font-medium">Total</span>
-          <span className="text-xl font-bold tabular-nums transition-all">{formatRupiah(totals.total)}</span>
+          <span className="text-xl font-bold tabular-nums transition-all">
+            {formatRupiah(totals.total)}
+          </span>
         </div>
         {totals.savings > 0 && (
           <Badge variant="secondary" className="w-full justify-center gap-1 py-1.5">
             <Sparkles className="h-3 w-3" /> You save {formatRupiah(totals.savings)}
           </Badge>
         )}
-        <Button onClick={onCheckout} disabled={totals.itemCount === 0} className="mt-2 h-11 w-full text-base">
+        <Button
+          onClick={onCheckout}
+          disabled={totals.itemCount === 0}
+          className="mt-2 h-11 w-full text-base"
+        >
           Checkout <ChevronRight className="h-4 w-4" />
         </Button>
         <p className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
@@ -488,18 +518,21 @@ function SummaryCard({
   );
 }
 
-function Row({ label, value, muted, accent }: { label: string; value: string; muted?: boolean; accent?: boolean }) {
+function Row({
+  label,
+  value,
+  muted,
+  accent,
+}: {
+  label: string;
+  value: string;
+  muted?: boolean;
+  accent?: boolean;
+}) {
   return (
     <div className="flex items-center justify-between">
       <span className={cn("text-muted-foreground", muted && "text-muted-foreground")}>{label}</span>
-      <span
-        className={cn(
-          "tabular-nums font-medium",
-          accent && "text-primary",
-        )}
-      >
-        {value}
-      </span>
+      <span className={cn("tabular-nums font-medium", accent && "text-primary")}>{value}</span>
     </div>
   );
 }

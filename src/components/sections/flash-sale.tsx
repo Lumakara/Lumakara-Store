@@ -53,10 +53,7 @@ export function FlashSaleSection() {
       {/* Horizontal snap carousel on mobile, grid on desktop */}
       <div className="mt-6 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-6">
         {flashSaleProducts.map((p) => (
-          <div
-            key={p.id}
-            className="w-[70vw] shrink-0 snap-start sm:w-auto"
-          >
+          <div key={p.id} className="w-[70vw] shrink-0 snap-start sm:w-auto">
             <ProductCard product={p} compact />
           </div>
         ))}

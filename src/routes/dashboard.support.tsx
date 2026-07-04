@@ -1,5 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { LifeBuoy, MessagesSquare, MessageCircle, Send, Mail, HelpCircle, Ticket } from "lucide-react";
+import {
+  LifeBuoy,
+  MessagesSquare,
+  MessageCircle,
+  Send,
+  Mail,
+  HelpCircle,
+  Ticket,
+} from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -10,17 +18,40 @@ export const Route = createFileRoute("/dashboard/support")({
 });
 
 const CHANNELS = [
-  { title: "Live Chat", desc: "Instant answers from our team", icon: MessagesSquare, badge: "Fastest", tone: "primary" },
-  { title: "WhatsApp", desc: "Chat on your phone, +62 811 8899 001", icon: MessageCircle, tone: "brand" },
+  {
+    title: "Live Chat",
+    desc: "Instant answers from our team",
+    icon: MessagesSquare,
+    badge: "Fastest",
+    tone: "primary",
+  },
+  {
+    title: "WhatsApp",
+    desc: "Chat on your phone, +62 811 8899 001",
+    icon: MessageCircle,
+    tone: "brand",
+  },
   { title: "Telegram", desc: "@lumakara_support", icon: Send, tone: "brand" },
   { title: "Email", desc: "hello@lumakara.store · 4h response", icon: Mail, tone: "brand" },
 ];
 
 const FAQS = [
-  { q: "How do I download my purchases?", a: "Go to Downloads in the dashboard sidebar — every file is version-tracked and ready to grab." },
-  { q: "Can I activate a license on more than one device?", a: "Yes, within the device limit shown on your license card. Contact us if you need more seats." },
-  { q: "What's the refund policy?", a: "Digital goods are eligible for refunds within 7 days if unused or defective. See our refund page for full details." },
-  { q: "Do you invoice for company reimbursement?", a: "Absolutely. Open a Billing ticket with your company details and we'll issue a corporate invoice." },
+  {
+    q: "How do I download my purchases?",
+    a: "Go to Downloads in the dashboard sidebar — every file is version-tracked and ready to grab.",
+  },
+  {
+    q: "Can I activate a license on more than one device?",
+    a: "Yes, within the device limit shown on your license card. Contact us if you need more seats.",
+  },
+  {
+    q: "What's the refund policy?",
+    a: "Digital goods are eligible for refunds within 7 days if unused or defective. See our refund page for full details.",
+  },
+  {
+    q: "Do you invoice for company reimbursement?",
+    a: "Absolutely. Open a Billing ticket with your company details and we'll issue a corporate invoice.",
+  },
 ];
 
 function SupportPage() {
@@ -29,7 +60,9 @@ function SupportPage() {
       <Breadcrumbs items={[{ label: "Dashboard", to: "/dashboard" }, { label: "Support" }]} />
       <header>
         <h1 className="text-2xl font-semibold tracking-tight">Support Center</h1>
-        <p className="text-sm text-muted-foreground">Get help, fast — from any channel that works for you.</p>
+        <p className="text-sm text-muted-foreground">
+          Get help, fast — from any channel that works for you.
+        </p>
       </header>
 
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -45,7 +78,9 @@ function SupportPage() {
               <div
                 className={cn(
                   "grid h-10 w-10 place-items-center rounded-xl",
-                  c.tone === "primary" ? "bg-primary text-primary-foreground" : "bg-muted text-foreground",
+                  c.tone === "primary"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-foreground",
                 )}
               >
                 <c.icon className="h-5 w-5" />

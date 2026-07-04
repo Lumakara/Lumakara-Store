@@ -25,7 +25,11 @@ function ServicesPage() {
       </header>
 
       {serviceProjects.length === 0 ? (
-        <EmptyState icon={Wrench} title="No active services" description="Purchased services appear here with real-time progress." />
+        <EmptyState
+          icon={Wrench}
+          title="No active services"
+          description="Purchased services appear here with real-time progress."
+        />
       ) : (
         <div className="grid gap-4">
           {serviceProjects.map((s) => {
@@ -44,7 +48,9 @@ function ServicesPage() {
                       </span>
                     </div>
                   </div>
-                  <Badge variant="secondary" className="capitalize">{s.status}</Badge>
+                  <Badge variant="secondary" className="capitalize">
+                    {s.status}
+                  </Badge>
                 </div>
 
                 <div className="mt-4">
@@ -68,11 +74,18 @@ function ServicesPage() {
                       >
                         {i + 1}
                       </span>
-                      <span className={cn("hidden text-[10px] font-medium capitalize sm:inline", i > currentIdx && "text-muted-foreground")}>
+                      <span
+                        className={cn(
+                          "hidden text-[10px] font-medium capitalize sm:inline",
+                          i > currentIdx && "text-muted-foreground",
+                        )}
+                      >
                         {st}
                       </span>
                       {i < STATUS_STEPS.length - 1 && (
-                        <span className={cn("h-px flex-1", i < currentIdx ? "bg-primary" : "bg-border")} />
+                        <span
+                          className={cn("h-px flex-1", i < currentIdx ? "bg-primary" : "bg-border")}
+                        />
                       )}
                     </li>
                   ))}
@@ -90,7 +103,9 @@ function ServicesPage() {
                   <Button size="sm">
                     <MessageSquare className="h-4 w-4" /> Message team
                   </Button>
-                  <Button size="sm" variant="outline">View brief</Button>
+                  <Button size="sm" variant="outline">
+                    View brief
+                  </Button>
                 </div>
               </Card>
             );

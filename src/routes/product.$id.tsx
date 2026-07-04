@@ -54,12 +54,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useCountdown, pad } from "@/hooks/use-countdown";
 import { allProducts, formatRupiah, type Product } from "@/lib/home-data";
 import { addToCart, toggleWishlist, useWishlist } from "@/lib/cart-store";
@@ -73,9 +68,7 @@ export const Route = createFileRoute("/product/$id")({
     return { product };
   },
   component: ProductDetailPage,
-  errorComponent: ({ error, reset }) => (
-    <ErrorState message={error.message} reset={reset} />
-  ),
+  errorComponent: ({ error, reset }) => <ErrorState message={error.message} reset={reset} />,
   notFoundComponent: () => <NotFoundState />,
   head: ({ loaderData, params }) => ({
     meta: loaderData
@@ -96,9 +89,7 @@ export const Route = createFileRoute("/product/$id")({
           { property: "og:url", content: `/product/${params.id}` },
         ]
       : [{ title: "Product — Lumakara Store" }, { name: "robots", content: "noindex" }],
-    links: loaderData
-      ? [{ rel: "canonical", href: `/product/${params.id}` }]
-      : [],
+    links: loaderData ? [{ rel: "canonical", href: `/product/${params.id}` }] : [],
     scripts: loaderData
       ? [
           {
@@ -249,7 +240,11 @@ const changelog: { version: string; date: string; notes: string[] }[] = [
   {
     version: "3.2.0",
     date: "2026-05-02",
-    notes: ["Introduced 12 new components", "Refined typography scale", "Improved bundle size by 14%"],
+    notes: [
+      "Introduced 12 new components",
+      "Refined typography scale",
+      "Improved bundle size by 14%",
+    ],
   },
   {
     version: "3.1.0",
@@ -401,18 +396,14 @@ function ProductDetailPage() {
 
   // Countdown for promo
   const countdown = useCountdown(
-    product.tag === "flash"
-      ? new Date(Date.now() + 1000 * 60 * 60 * 8).toISOString()
-      : undefined,
+    product.tag === "flash" ? new Date(Date.now() + 1000 * 60 * 60 * 8).toISOString() : undefined,
   );
 
   const currentPrice = Math.round(product.price * variant.priceMultiplier);
   const currentOriginal = product.originalPrice
     ? Math.round(product.originalPrice * variant.priceMultiplier)
     : undefined;
-  const discount = currentOriginal
-    ? Math.round(100 - (currentPrice / currentOriginal) * 100)
-    : 0;
+  const discount = currentOriginal ? Math.round(100 - (currentPrice / currentOriginal) * 100) : 0;
   const savings = currentOriginal ? currentOriginal - currentPrice : 0;
   const total = currentPrice * qty;
 
@@ -428,9 +419,7 @@ function ProductDetailPage() {
     .map((id) => allProducts.find((p) => p.id === id))
     .filter((p): p is Product => !!p && p.id !== product.id)
     .slice(0, 4);
-  const moreFromSeller = allProducts
-    .filter((p) => p.id !== product.id && p.verified)
-    .slice(0, 4);
+  const moreFromSeller = allProducts.filter((p) => p.id !== product.id && p.verified).slice(0, 4);
 
   const ratingBreakdown = useMemo(() => {
     const buckets = [0, 0, 0, 0, 0];
@@ -482,7 +471,6 @@ function ProductDetailPage() {
     router.navigate({ to: "/checkout" });
   };
 
-
   const onWishlist = () => {
     toggleWishlist(product.id);
     if (!isWished) {
@@ -493,8 +481,7 @@ function ProductDetailPage() {
   };
 
   const onShare = async (channel: string) => {
-    const url =
-      typeof window !== "undefined" ? window.location.href : `/product/${product.id}`;
+    const url = typeof window !== "undefined" ? window.location.href : `/product/${product.id}`;
     if (channel === "copy") {
       try {
         await navigator.clipboard.writeText(url);
@@ -667,9 +654,9 @@ function ProductDetailPage() {
                       <p className="text-sm leading-relaxed text-muted-foreground">
                         {product.description ??
                           "A meticulously crafted digital product for makers who care about the details."}{" "}
-                        Built with a premium design system, thoughtful defaults, and a strong emphasis
-                        on typography, spacing, and motion. Ready for production the moment you
-                        download it.
+                        Built with a premium design system, thoughtful defaults, and a strong
+                        emphasis on typography, spacing, and motion. Ready for production the moment
+                        you download it.
                       </p>
 
                       <h3 className="mt-6 text-base font-semibold">What's inside</h3>
@@ -808,9 +795,7 @@ function ProductDetailPage() {
                                 key={b.stars}
                                 onClick={() =>
                                   setReviewFilter(
-                                    reviewFilter === b.stars
-                                      ? 0
-                                      : (b.stars as 1 | 2 | 3 | 4 | 5),
+                                    reviewFilter === b.stars ? 0 : (b.stars as 1 | 2 | 3 | 4 | 5),
                                   )
                                 }
                                 className={cn(
@@ -1090,7 +1075,9 @@ function ProductDetailPage() {
       <div className="fixed inset-x-0 bottom-16 z-30 border-t border-border bg-background/95 p-3 shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.15)] backdrop-blur md:hidden">
         <div className="mb-2 flex items-center justify-between gap-2 text-xs">
           <div className="min-w-0">
-            <div className="truncate text-muted-foreground">{variant.name} · Qty {qty}</div>
+            <div className="truncate text-muted-foreground">
+              {variant.name} · Qty {qty}
+            </div>
             <div className="text-base font-bold">
               {formatRupiah(total)}{" "}
               {savings > 0 && (
@@ -1139,9 +1126,7 @@ function ProductDetailPage() {
       </button>
 
       {/* Fly-to-cart animation */}
-      {flyOrigin && (
-        <FlyToCart key={flyKey} origin={flyOrigin} target={cartBtnRef.current} />
-      )}
+      {flyOrigin && <FlyToCart key={flyKey} origin={flyOrigin} target={cartBtnRef.current} />}
 
       <AppFooter />
       <div className="h-40 md:hidden" aria-hidden />
@@ -1171,11 +1156,7 @@ function ProductDetailPage() {
                 className="press flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-4 lift"
               >
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-primary/10 text-primary">
-                  {c.key === "copy" ? (
-                    <Copy className="h-4 w-4" />
-                  ) : (
-                    <Share2 className="h-4 w-4" />
-                  )}
+                  {c.key === "copy" ? <Copy className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}
                 </span>
                 <span className="text-xs font-medium">{c.label}</span>
               </button>
@@ -1199,7 +1180,11 @@ function ProductDetailPage() {
             className="mt-4 w-full rounded-2xl border border-input bg-background p-3 text-sm outline-none focus:ring-2 focus:ring-ring/30"
           />
           <div className="mt-4 flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setSupportOpen(false)} className="press rounded-full">
+            <Button
+              variant="outline"
+              onClick={() => setSupportOpen(false)}
+              className="press rounded-full"
+            >
               Cancel
             </Button>
             <Button
@@ -1223,7 +1208,10 @@ function ProductDetailPage() {
           </DialogHeader>
           <div className="relative aspect-[4/3] w-full">
             <div className="grid h-full w-full place-items-center bg-gradient-to-br from-brand-100 to-brand-400/60 dark:from-brand-800 dark:to-brand-900">
-              <ImageIcon className="h-24 w-24 text-brand-700/40 dark:text-brand-100/30" strokeWidth={1.2} />
+              <ImageIcon
+                className="h-24 w-24 text-brand-700/40 dark:text-brand-100/30"
+                strokeWidth={1.2}
+              />
             </div>
             <button
               onClick={() => setActiveImg((i) => (i - 1 + 5) % 5)}
@@ -1334,7 +1322,9 @@ function ProductGallery({
             className="absolute inset-0 grid place-items-center text-brand-700/40 transition-transform duration-500 dark:text-brand-100/30"
             style={{
               transitionTimingFunction: "var(--ease-apple)",
-              transform: zoomed ? `scale(1.6) translate(${(50 - pos.x) * 0.1}%, ${(50 - pos.y) * 0.1}%)` : "scale(1)",
+              transform: zoomed
+                ? `scale(1.6) translate(${(50 - pos.x) * 0.1}%, ${(50 - pos.y) * 0.1}%)`
+                : "scale(1)",
               transformOrigin: `${pos.x}% ${pos.y}%`,
             }}
           >
@@ -1437,9 +1427,7 @@ function PurchasePanel({
   return (
     <div className="rounded-3xl border border-border bg-card p-5 shadow-sm">
       <div className="flex items-baseline gap-2">
-        <span className="text-3xl font-bold tracking-tighter">
-          {formatRupiah(currentPrice)}
-        </span>
+        <span className="text-3xl font-bold tracking-tighter">{formatRupiah(currentPrice)}</span>
         {currentOriginal && (
           <span className="text-sm text-muted-foreground line-through">
             {formatRupiah(currentOriginal)}

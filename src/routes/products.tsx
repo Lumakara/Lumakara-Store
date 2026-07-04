@@ -22,14 +22,15 @@ import { AppFooter } from "@/components/sections/footer";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { ProductCard } from "@/components/product-card";
 import { ProductQuickPreview } from "@/components/product-quick-preview";
-import {
-  ProductFilters,
-  defaultFilters,
-  type Filters,
-} from "@/components/product-filters";
+import { ProductFilters, defaultFilters, type Filters } from "@/components/product-filters";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Reveal } from "@/components/reveal";
 import {
@@ -71,10 +72,20 @@ export const Route = createFileRoute("/products")({
 const PAGE_SIZE = 8;
 
 const shortcuts = [
-  { key: "flash", label: "Flash Sale", icon: Flame, tone: "bg-destructive text-destructive-foreground" },
+  {
+    key: "flash",
+    label: "Flash Sale",
+    icon: Flame,
+    tone: "bg-destructive text-destructive-foreground",
+  },
   { key: "best", label: "Best Sellers", icon: Trophy, tone: "bg-accent text-accent-foreground" },
   { key: "new", label: "New Arrivals", icon: Sparkles, tone: "bg-primary text-primary-foreground" },
-  { key: "featured", label: "Featured", icon: Zap, tone: "bg-brand-800 text-brand-100 dark:bg-brand-100 dark:text-brand-800" },
+  {
+    key: "featured",
+    label: "Featured",
+    icon: Zap,
+    tone: "bg-brand-800 text-brand-100 dark:bg-brand-100 dark:text-brand-800",
+  },
 ] as const;
 
 function fuzzyMatch(text: string, q: string): boolean {
@@ -106,7 +117,8 @@ function ProductsPage() {
 
   const filtered = useMemo(() => {
     let list = allProducts.filter((p) => {
-      if (q && !fuzzyMatch(p.title + " " + p.category + " " + (p.description ?? ""), q)) return false;
+      if (q && !fuzzyMatch(p.title + " " + p.category + " " + (p.description ?? ""), q))
+        return false;
       if (filters.categories.length && !filters.categories.includes(p.category)) return false;
       if (p.price < filters.priceRange[0] || p.price > filters.priceRange[1]) return false;
       if (filters.minRating && p.rating < filters.minRating) return false;
@@ -236,11 +248,11 @@ function ProductsPage() {
         {/* Page header */}
         <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:flex-wrap sm:justify-between">
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold tracking-tighter sm:text-3xl">
-              All products
-            </h1>
+            <h1 className="text-2xl font-semibold tracking-tighter sm:text-3xl">All products</h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">{filtered.length.toLocaleString()}</span>{" "}
+              <span className="font-semibold text-foreground">
+                {filtered.length.toLocaleString()}
+              </span>{" "}
               products · Curated digital goods with instant delivery.
             </p>
           </div>
@@ -391,7 +403,10 @@ function ProductsPage() {
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground",
                 )}
-                style={{ transitionTimingFunction: "var(--ease-apple)", transitionDuration: "200ms" }}
+                style={{
+                  transitionTimingFunction: "var(--ease-apple)",
+                  transitionDuration: "200ms",
+                }}
               >
                 {v === "grid" ? <LayoutGrid className="h-4 w-4" /> : <List className="h-4 w-4" />}
               </button>
@@ -421,10 +436,7 @@ function ProductsPage() {
                 onReset={() => setFilters(defaultFilters)}
               />
               <div className="mt-6">
-                <Button
-                  className="press w-full rounded-full"
-                  onClick={() => setDrawerOpen(false)}
-                >
+                <Button className="press w-full rounded-full" onClick={() => setDrawerOpen(false)}>
                   Show {filtered.length} results
                 </Button>
               </div>
@@ -464,7 +476,12 @@ function ProductsPage() {
               }
               className="press flex items-center gap-2 rounded-2xl border border-border bg-card p-3 text-left lift"
             >
-              <div className={cn("grid h-9 w-9 shrink-0 place-items-center rounded-xl shadow-sm", s.tone)}>
+              <div
+                className={cn(
+                  "grid h-9 w-9 shrink-0 place-items-center rounded-xl shadow-sm",
+                  s.tone,
+                )}
+              >
                 <s.icon className="h-4 w-4" />
               </div>
               <div className="min-w-0">
@@ -513,7 +530,12 @@ function ProductsPage() {
 
             {/* Grid / List */}
             {filtered.length === 0 ? (
-              <EmptyState onReset={() => { setFilters(defaultFilters); setQ(""); }} />
+              <EmptyState
+                onReset={() => {
+                  setFilters(defaultFilters);
+                  setQ("");
+                }}
+              />
             ) : (
               <div
                 className={cn(

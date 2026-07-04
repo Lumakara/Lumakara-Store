@@ -16,7 +16,12 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center justify-center rounded-2xl border border-dashed bg-muted/20 px-6 py-14 text-center", className)}>
+    <div
+      className={cn(
+        "flex flex-col items-center justify-center rounded-2xl border border-dashed bg-muted/20 px-6 py-14 text-center",
+        className,
+      )}
+    >
       <div className="relative">
         <div className="absolute inset-0 rounded-full bg-primary/10 blur-xl" />
         <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-100 to-brand-300 text-brand-800 shadow-sm dark:from-brand-800 dark:to-brand-900 dark:text-brand-100">
