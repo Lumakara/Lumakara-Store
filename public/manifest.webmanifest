@@ -1,0 +1,14 @@
+{
+  "name": "Lumakara Store",
+  "short_name": "Lumakara",
+  "description": "Premium digital products & services. Curated, fast, elegantly crafted.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#051F20",
+  "theme_color": "#051F20",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" }
+  ]
+}
