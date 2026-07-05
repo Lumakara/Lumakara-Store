@@ -60,7 +60,7 @@ function VouchersPage() {
         title="Vouchers"
         description="Create and manage discount codes, redemption limits, and campaigns."
         actions={
-          <Button size="sm" className="gap-1.5">
+          <Button size="sm" className="gap-1.5" disabled title="Demo mode">
             <Plus className="h-3.5 w-3.5" />
             New voucher
           </Button>

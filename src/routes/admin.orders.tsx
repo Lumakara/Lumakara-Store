@@ -78,7 +78,7 @@ function OrdersPage() {
         title="Orders"
         description="Track, verify, and manage every transaction across the store."
         actions={
-          <Button variant="outline" size="sm" className="gap-1.5">
+          <Button variant="outline" size="sm" className="gap-1.5" disabled title="Demo mode">
             <Download className="h-3.5 w-3.5" />
             Export
           </Button>

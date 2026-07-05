@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { toast } from "sonner";
 import { Textarea } from "@/components/ui/textarea";
 
 export const Route = createFileRoute("/admin/settings")({
@@ -17,7 +18,7 @@ function SettingsPage() {
       <AdminPageHeader
         title="Store settings"
         description="Business information, currencies, timezone, and store defaults."
-        actions={<Button size="sm">Save changes</Button>}
+        actions={<Button size="sm" onClick={() => toast.success("Changes saved", { description: "Demo mode — settings are not persisted." })}>Save changes</Button>}
       />
 
       <div className="grid gap-5 lg:grid-cols-2">

@@ -72,10 +72,10 @@ function AdminOverview() {
         description="Overview of Lumakara Store performance."
         actions={
           <>
-            <Button variant="outline" size="sm" className="gap-1.5">
+            <Button variant="outline" size="sm" className="gap-1.5" disabled title="Demo mode">
               <Download className="h-3.5 w-3.5" /> Export
             </Button>
-            <Button size="sm" className="gap-1.5">
+            <Button size="sm" className="gap-1.5" disabled title="Demo mode">
               <Sparkles className="h-3.5 w-3.5" /> New campaign
             </Button>
           </>

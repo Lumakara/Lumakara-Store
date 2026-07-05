@@ -91,11 +91,11 @@ function CustomersPage() {
         description="View and manage every customer, membership, and account status."
         actions={
           <>
-            <Button variant="outline" size="sm" className="gap-1.5">
+            <Button variant="outline" size="sm" className="gap-1.5" disabled title="Demo mode">
               <Mail className="h-3.5 w-3.5" />
               Email selected
             </Button>
-            <Button size="sm" className="gap-1.5">
+            <Button size="sm" className="gap-1.5" disabled title="Demo mode">
               <Plus className="h-3.5 w-3.5" />
               Invite customer
             </Button>

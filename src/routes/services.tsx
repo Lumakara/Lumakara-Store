@@ -222,10 +222,10 @@ function ServicesPage() {
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Button size="sm" variant="outline" className="press rounded-full">
+                        <Button size="sm" variant="outline" className="press rounded-full" onClick={() => toast.info("Service details coming soon", { description: "Demo mode." })}>
                           Details
                         </Button>
-                        <Button size="sm" className="press rounded-full">
+                        <Button size="sm" className="press rounded-full" onClick={() => toast.info("Inquiry sent", { description: "Demo mode — our team will contact you." })}>
                           Inquire <ArrowRight className="h-4 w-4" />
                         </Button>
                       </div>

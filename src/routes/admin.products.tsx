@@ -87,15 +87,15 @@ function ProductsPage() {
         description="Manage catalog: create, publish, schedule, and organize digital products."
         actions={
           <>
-            <Button variant="outline" size="sm" className="gap-1.5">
+            <Button variant="outline" size="sm" className="gap-1.5" disabled title="Demo mode">
               <Upload className="h-3.5 w-3.5" />
               Import
             </Button>
-            <Button variant="outline" size="sm" className="gap-1.5">
+            <Button variant="outline" size="sm" className="gap-1.5" disabled title="Demo mode">
               <Download className="h-3.5 w-3.5" />
               Export
             </Button>
-            <Button size="sm" className="gap-1.5">
+            <Button size="sm" className="gap-1.5" disabled title="Demo mode">
               <Plus className="h-3.5 w-3.5" />
               New product
             </Button>

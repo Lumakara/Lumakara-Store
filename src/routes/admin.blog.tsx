@@ -60,11 +60,11 @@ function BlogAdminPage() {
         description="Draft, schedule, and publish editorial content."
         actions={
           <>
-            <Button variant="outline" size="sm" className="gap-1.5">
+            <Button variant="outline" size="sm" className="gap-1.5" disabled title="Demo mode">
               <Eye className="h-3.5 w-3.5" />
               Preview site
             </Button>
-            <Button size="sm" className="gap-1.5">
+            <Button size="sm" className="gap-1.5" disabled title="Demo mode">
               <Plus className="h-3.5 w-3.5" />
               New article
             </Button>

@@ -317,8 +317,10 @@ function ProfileHero({ user }: { user: User }) {
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" className="press rounded-full" size="sm">
-              <Eye className="h-4 w-4" /> Public view
+            <Button variant="outline" className="press rounded-full" size="sm" asChild>
+              <Link to="/profile">
+                <Eye className="h-4 w-4" /> Public view
+              </Link>
             </Button>
             <Button className="press rounded-full" size="sm" asChild>
               <Link to="/products">

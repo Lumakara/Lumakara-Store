@@ -73,7 +73,7 @@ function CategoryPage() {
   const products = useMemo(() => {
     if (detail.parentKind !== "product") return [];
     return allProducts.filter((p) => matches.includes(p.category));
-  }, [detail.slug, matches, detail.parentKey]);
+  }, [detail.slug, matches]);
 
   const filtered = useMemo(() => {
     if (sub === "All") return products;
